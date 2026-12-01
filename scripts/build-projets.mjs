@@ -250,7 +250,7 @@ function render(p, idx, all) {
 <meta name="description" content="${esc(desc)}">
 ${indexable(p) ? '' : '<meta name="robots" content="noindex,follow"><!-- projet en placeholder (visuel à compléter) -->\n'}<link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="SËNSE">
+<meta property="og:site_name" content="Sense (SËNSE)">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(name + ' · SËNSE')}">
