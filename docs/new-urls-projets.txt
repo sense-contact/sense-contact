@@ -1,0 +1,28 @@
+# Pages projet statiques (générées par scripts/build-projets.mjs), 2026-12-01
+# Indexables : à ajouter au sitemap.xml
+https://www.sense.contact/projets/nike/
+https://www.sense.contact/projets/michaelcanitrot/
+https://www.sense.contact/projets/cacharel/
+https://www.sense.contact/projets/sephora-dooh/
+https://www.sense.contact/projets/pacorabanne/
+https://www.sense.contact/projets/tommyhilfiger/
+https://www.sense.contact/projets/starbucks/
+https://www.sense.contact/projets/googlepixel8/
+https://www.sense.contact/projets/googlepixel7/
+https://www.sense.contact/projets/myfujifilm/
+https://www.sense.contact/projets/sephora/
+https://www.sense.contact/projets/ecla2024/
+https://www.sense.contact/projets/ecla-villejuif/
+
+# En noindex,follow (placeholder: true dans projects.json, visuels provisoires) : NE PAS mettre au sitemap
+# https://www.sense.contact/projets/larocheposay/
+# https://www.sense.contact/projets/schott/
+# https://www.sense.contact/projets/hm/
+# https://www.sense.contact/projets/kenzo-dome/
+# https://www.sense.contact/projets/kenzo-pace/
+# https://www.sense.contact/projets/jdsports/
+# https://www.sense.contact/projets/jott/
+# https://www.sense.contact/projets/placevendome/
+# https://www.sense.contact/projets/sandro-nigues/
+# https://www.sense.contact/projets/marly-axelauriant/
+# https://www.sense.contact/projets/editionsleduc/
