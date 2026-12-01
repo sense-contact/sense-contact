@@ -2,7 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
-- 2026-12-01 · Maxime (avec Claude) · SEO marque « Sense » (branche `seo/marque-schema`) : « Sense (SËNSE) » dans les title, descriptions, og:title et og:site_name des 5 pages ; mention « SËNSE, aussi écrit Sense » dans le pied de page de l'accueil. JSON-LD : Organization + ProfessionalService enrichie (variantes du nom, SIREN, TVA, services), WebSite, et WebPage/AboutPage/ContactPage/CollectionPage + fil d'Ariane sur les 4 autres pages.
+- 2026-12-01 · Maxime (avec Claude) · SEO marque « Sense » (branche `seo/marque-schema`) : « Sense (SËNSE) » dans les title, descriptions, og:title et og:site_name des 5 pages ; mention « SËNSE, aussi écrit Sense » dans le pied de page de l'accueil. JSON-LD : Organization + ProfessionalService enrichie (variantes du nom, SIREN, TVA, services), WebSite, et WebPage/AboutPage/ContactPage/CollectionPage + fil d'Ariane sur les 4 autres pages. sitemap.xml : 23 adresses (5 pages, 5 pages services, 13 fiches /projets/<slug>/ non « placeholder »), lastmod 2026-12-01. robots.txt : design-system.html exclu, robots IA et Bingbot autorisés explicitement.
 
 - 2026-12-01 · Maxime (avec Claude) · Passage de GitHub Pages à Vercel (équipe SENSE, projet `sense-contact`) : DNS OVH basculés (`@` A 216.150.1.1, `www` CNAME Vercel, AAAA GitHub retirées), redirections OVH me2024 et 3d-casestudy et entrée `ftp` supprimées. `CNAME` et `.nojekyll` retirés (inutiles sur Vercel). Formulaire de contact branché sur Formspree avec repli e-mail ; `main.js?v=17`. Lien Hiving Studio vers hivingstudio.fr. CLAUDE.md mis à jour.
 
