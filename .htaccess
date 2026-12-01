@@ -1,0 +1,50 @@
+RewriteEngine On
+RewriteCond %{ENV:HTTPS} !on
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# sense.contact sans www -> www.sense.contact (une seule adresse pour Google, cf. balises canonical)
+RewriteCond %{HTTP_HOST} ^sense\.contact$ [NC]
+RewriteRule (.*) https://www.sense.contact/$1 [L,R=301]
+
+# ── Cache navigateur ──────────────────────────────────────────
+# CSS / JS appelés avec ?v=N : on peut les garder un an (changer N à chaque modif).
+# Images, vidéos, polices : un mois. Pages HTML : toujours revalidées.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType model/gltf-binary "access plus 1 month"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/plain "access plus 1 day"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # images / vidéos : un an aussi -> pour changer une image, lui donner un NOUVEAU nom de fichier
+  <FilesMatch "\.(jpe?g|png|webp|svg|ico|mp4|glb)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ── Compression texte ─────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType model/gltf-binary .glb

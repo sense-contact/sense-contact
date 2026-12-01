@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SËNSE · Back-office projets</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0a0a0a;--surf:#141417;--line:#2a2a2a;--blue:#1500FF;--blue2:#5a5aff;--muted:#8a8a8a;--ok:#5FC6A8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--ink);color:#fff;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;}
+  a{color:var(--blue2);}
+  header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .top .brand{font-weight:800;font-size:20px;letter-spacing:-0.03em;}
+  .top .brand small{font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.12em;margin-left:8px;}
+  .top .actions{display:flex;gap:10px;flex-wrap:wrap;}
+  button{font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#1b1b1f;color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;transition:.15s;}
+  button:hover{border-color:#555;}
+  button.primary{background:var(--blue);border-color:var(--blue);}
+  button.ok{background:var(--ok);border-color:var(--ok);color:#06251c;}
+  button.ghost{background:none;}
+  button.danger{color:#ff6b6b;border-color:#3a2222;}
+  .wrap{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:calc(100vh - 64px);}
+  .list{border-right:1px solid var(--line);padding:16px;overflow:auto;max-height:calc(100vh - 64px);position:sticky;top:64px;}
+  .list .add{width:100%;margin-bottom:14px;}
+  .item{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent;}
+  .item:hover{background:#161619;}
+  .item.sel{background:#15151b;border-color:var(--blue);}
+  .item img{width:38px;height:48px;object-fit:cover;border-radius:6px;background:#222;flex:0 0 auto;}
+  .item .nm{font-size:13px;font-weight:700;line-height:1.1;}
+  .item .sub{font-size:11px;color:var(--muted);margin-top:2px;}
+  .item .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--ok);flex:0 0 auto;}
+  .item .dot.todo{background:#caa43a;}
+  .editor{padding:24px 28px;max-width:760px;}
+  .editor h2{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px;}
+  .editor .hint{color:var(--muted);font-size:13px;margin-bottom:22px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:600;}
+  input,select,textarea{width:100%;background:#101013;border:1px solid var(--line);border-radius:10px;color:#fff;padding:11px 12px;font-family:inherit;font-size:14px;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);}
+  textarea{resize:vertical;min-height:70px;line-height:1.5;}
+  .drop{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;transition:.15s;}
+  .drop:hover,.drop.over{border-color:var(--blue);color:#fff;background:#101018;}
+  .cover-prev{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#1a1a1f;}
+  .galrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .galrow .g{position:relative;width:74px;height:96px;border-radius:8px;overflow:hidden;background:#1a1a1f;}
+  .galrow .g img{width:100%;height:100%;object-fit:cover;}
+  .galrow .g button{position:absolute;top:3px;right:3px;padding:2px 6px;font-size:11px;border-radius:6px;background:rgba(0,0,0,.6);}
+  .savebar{display:flex;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--ok);color:#06251c;font-weight:700;padding:12px 20px;border-radius:40px;opacity:0;transition:.3s;z-index:20;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .help{margin:0 24px 24px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;line-height:1.6;}
+  .help b{color:#fff;}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr;}.list{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line);}.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">SËNSE <small>BACK-OFFICE · PROJETS</small></div>
+  <div class="actions">
+    <button class="ghost" id="reload">↻ Recharger</button>
+    <button class="ok" id="export">⬇ Exporter projects.json</button>
+    <a href="projects.html" target="_blank" style="text-decoration:none"><button class="ghost">Voir le site ↗</button></a>
+  </div>
+</header>
+
+<div class="help">
+  <b>Comment ça marche —</b> modifie/ajoute tes projets ici, glisse les photos directement (elles sont intégrées au fichier),
+  puis clique <b>Exporter projects.json</b> et remplace le fichier <b>assets/data/projects.json</b> par celui téléchargé. Le site se met à jour. Aucun Contentful.
+</div>
+
+<div class="wrap">
+  <aside class="list">
+    <button class="add primary" id="add">+ Ajouter un projet</button>
+    <div id="items"></div>
+  </aside>
+
+  <main class="editor" id="editor">
+    <h2>Sélectionne un projet</h2>
+    <p class="hint">…ou ajoute-en un nouveau à gauche.</p>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var CATS=["FOOH","CGI","TikTok","Influence","Production"];
+  var data=[], sel=-1;
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var toast=function(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);};
+
+  function blank(){return {slug:"nouveau-projet",client:"",title:"",cat:"Production",year:new Date().getFullYear()+"",kpi:"",kpiLabel:"",format:"VIDÉO",placeholder:true,cover:"",objectif:"",concept:"",dispositif:"",gallery:[],credits:{}};}
+
+  function load(){
+    fetch('assets/data/projects.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j;renderList();if(data.length){select(0);}}).catch(function(){data=[];renderList();});
+  }
+  function renderList(){
+    $('#items').innerHTML=data.map(function(p,i){
+      return '<div class="item '+(i===sel?'sel':'')+'" data-i="'+i+'">'+
+        '<img src="'+(p.cover||'')+'" onerror="this.style.opacity=.2">'+
+        '<div><div class="nm">'+(p.client||'—')+'</div><div class="sub">'+(p.title||'')+'</div></div>'+
+        '<span class="dot '+(p.placeholder?'todo':'')+'" title="'+(p.placeholder?'visuel à compléter':'photo réelle')+'"></span></div>';
+    }).join('');
+    $('#items').querySelectorAll('.item').forEach(function(el){el.addEventListener('click',function(){select(+el.dataset.i);});});
+  }
+  function field(label,key,ph){return '<label>'+label+'</label><input data-k="'+key+'" value="'+enc(data[sel][key]||'')+'" placeholder="'+(ph||'')+'">';}
+  function area(label,key){return '<label>'+label+'</label><textarea data-k="'+key+'">'+enc(data[sel][key]||'')+'</textarea>';}
+  function enc(s){return String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+  function select(i){
+    sel=i;renderList();
+    var p=data[i];
+    var creditsTxt=Object.keys(p.credits||{}).map(function(k){return k+': '+p.credits[k];}).join('\n');
+    $('#editor').innerHTML=
+      '<h2>'+(p.client||'Nouveau projet')+'</h2><p class="hint">Slug : <code>'+enc(p.slug)+'</code> · ouvre <a href="case.html?slug='+encodeURIComponent(p.slug)+'" target="_blank">la page cas ↗</a></p>'+
+      '<div class="grid2">'+field('Client','client','Nike')+field('Titre','title','Air Max, hors-écran')+'</div>'+
+      '<div class="grid2">'+field('Slug (url)','slug','nike')+
+        '<div><label>Catégorie</label><select data-k="cat">'+CATS.map(function(c){return '<option '+(c===p.cat?'selected':'')+'>'+c+'</option>';}).join('')+'</select></div></div>'+
+      '<div class="grid2">'+field('Année','year','2024')+field('Format','format','FILM 4:3')+'</div>'+
+      '<div class="grid2">'+field('KPI (gros chiffre)','kpi','2,3M')+field('Légende KPI','kpiLabel','VUES / 48H')+'</div>'+
+      area('Objectif','objectif')+area('Concept','concept')+area('Dispositif','dispositif')+
+      '<label>Crédits (une ligne « Clé: Valeur »)</label><textarea data-credits>'+enc(creditsTxt)+'</textarea>'+
+      '<label>Photo de couverture</label><img class="cover-prev" id="coverPrev" src="'+(p.cover||'')+'" onerror="this.style.opacity=.2">'+
+      '<div class="drop" id="coverDrop">Glisse une image ici, ou clique pour choisir</div>'+
+      '<input type="text" data-k="cover" value="'+enc(p.cover||'')+'" placeholder="assets/img/cases/nike.jpg" style="margin-top:8px">'+
+      '<label>Galerie (visuels du cas)</label><div class="drop" id="galDrop">Glisse une ou plusieurs images</div><div class="galrow" id="galRow"></div>'+
+      '<div class="savebar"><button class="primary" id="save">✓ Enregistrer</button><button class="danger" id="del">Supprimer</button></div>';
+
+    // bind inputs
+    $('#editor').querySelectorAll('[data-k]').forEach(function(el){
+      el.addEventListener('input',function(){
+        var k=el.dataset.k; p[k]= (k==='year')? el.value : el.value;
+        if(k==='cover'){$('#coverPrev').src=el.value;$('#coverPrev').style.opacity=1;}
+        if(k==='client'||k==='title'){renderList();}
+      });
+    });
+    $('#editor').querySelector('[data-credits]').addEventListener('input',function(){
+      var o={};el=this;this.value.split('\n').forEach(function(line){var m=line.split(':');if(m[0]&&m[0].trim()&&m.length>1){o[m[0].trim()]=m.slice(1).join(':').trim();}});p.credits=o;
+    });
+    renderGallery();
+    setupDrop('coverDrop',function(uri){p.cover=uri;$('#coverPrev').src=uri;$('#coverPrev').style.opacity=1;$('#editor').querySelector('[data-k="cover"]').value=uri.slice(0,40)+'…(image intégrée)';p.placeholder=false;renderList();});
+    setupDrop('galDrop',function(uri){p.gallery=p.gallery||[];p.gallery.push(uri);renderGallery();},true);
+  }
+  function renderGallery(){
+    var p=data[sel];var row=$('#galRow');if(!row)return;
+    row.innerHTML=(p.gallery||[]).map(function(src,gi){return '<div class="g"><img src="'+src+'"><button data-gi="'+gi+'">✕</button></div>';}).join('');
+    row.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){p.gallery.splice(+b.dataset.gi,1);renderGallery();});});
+  }
+  function setupDrop(id,cb,multi){
+    var d=$('#'+id);if(!d)return;
+    var pick=function(files){[].slice.call(files).forEach(function(f){if(!f.type.indexOf('image')){var rd=new FileReader();rd.onload=function(){cb(rd.result);};rd.readAsDataURL(f);}});};
+    d.addEventListener('click',function(){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=!!multi;inp.onchange=function(){pick(inp.files);};inp.click();});
+    d.addEventListener('dragover',function(e){e.preventDefault();d.classList.add('over');});
+    d.addEventListener('dragleave',function(){d.classList.remove('over');});
+    d.addEventListener('drop',function(e){e.preventDefault();d.classList.remove('over');pick(e.dataTransfer.files);});
+  }
+
+  document.addEventListener('click',function(e){
+    if(e.target.id==='save'){toast('Projet enregistré (pense à exporter)');}
+    if(e.target.id==='del'){if(confirm('Supprimer ce projet ?')){data.splice(sel,1);sel=Math.min(sel,data.length-1);renderList();if(sel>=0)select(sel);else $('#editor').innerHTML='<h2>Projet supprimé</h2>';}}
+  });
+  $('#add').addEventListener('click',function(){data.unshift(blank());select(0);toast('Nouveau projet ajouté');});
+  $('#reload').addEventListener('click',load);
+  $('#export').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='projects.json';a.click();
+    toast('projects.json téléchargé');
+  });
+  load();
+})();
+</script>
+</body>
+</html>

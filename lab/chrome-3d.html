@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- page interne : hors Google -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SËNSE · Logo 3D — « ·· » chrome noir/argenté</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ height:100%; background:#0a0a0a; overflow:hidden; font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif; }
+  #c{ position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .tag{ position:fixed; left:22px; bottom:18px; z-index:3; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#5d5d66; pointer-events:none; }
+  .tag b{ color:#aeb2bd; font-weight:600; }
+  .hint{ position:fixed; right:22px; bottom:18px; z-index:3; font-size:11px; letter-spacing:.06em; color:#5d5d66; pointer-events:none; }
+</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="tag">SËNSE · <b>logo 3D</b> — le « ·· » (tréma du Ë)</div>
+  <div class="hint">glisser : orbiter · molette : zoom · panneau : régler</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const params = {
+  // matière : noir métallique mat « carrosserie auto » (base satinée + vernis brillant)
+  bodyColor: '#1c1f27',          // réglage validé par le user : noir métallique
+  metalness: 1.0,
+  roughness: 0.05,               // chrome poli
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.07,
+  envMapIntensity: 1.65,
+  // logo « ·· » — 2 CUBES (largeur = hauteur = profondeur), écart officiel ≈ 0.53× côté
+  width: 1.4,
+  heightRatio: 1.0,              // cube : H = L
+  gap: 1.4 * (50.01 / 93.89),    // ≈ 0.746 (écart officiel du logo)
+  depth: 1.4,                    // cube : profondeur = côté
+  bevel: 0.06,                   // arête biseautée => liseré brillant
+  // environnement SOMBRE (dôme 1f2023) => cubes très noirs à arêtes brillantes (look validé)
+  envTop: '#1f2023',
+  envBottom: '#0c0c0e',
+  barIntensity: 11,
+  barTint: '#eef2fc',
+  // scène
+  exposure: 1.04,
+  background: '#0a0a0a',
+  autoRotate: true,
+  rotSpeed: 0.5,
+  tiltX: 0.16,
+  floatAmount: 0.05,
+  parallax: 0.4
+};
+
+renderer.toneMappingExposure = params.exposure;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(params.background);
+
+const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 0, 9);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.enablePan = false;
+controls.minDistance = 3;
+controls.maxDistance = 22;
+
+/* ---------- Environnement argenté (reflets sur le chrome) ---------- */
+const pmrem = new THREE.PMREMGenerator(renderer);
+let envRT = null;
+function buildEnvironment() {
+  if (envRT) envRT.dispose();
+  const env = new THREE.Scene();
+  // dôme dégradé : argenté clair en haut -> sombre en bas (corps métallique « poli »)
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(60, 40, 24),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false,
+      uniforms: { topColor: { value: new THREE.Color(params.envTop) }, botColor: { value: new THREE.Color(params.envBottom) } },
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; uniform vec3 topColor; uniform vec3 botColor;' +
+        'void main(){ float h = clamp(normalize(vP).y*0.5+0.5,0.0,1.0); float f = pow(h,0.8);' +
+        'gl_FragColor = vec4(mix(botColor, topColor, f), 1.0); }'
+    })
+  );
+  env.add(dome);
+  // barres lumineuses = reflets argentés signature (softbox) -> font « briller » les arêtes
+  const tint = new THREE.Color(params.barTint);
+  [[-6,1,3,0.6,14,0.4],[6,2,2,0.6,14,-0.4],[-2,7,-3,0.45,11,0.2],[3,-5,2,0.45,13,-0.2],[0,1,7,0.9,16,0]]
+    .forEach(function (b) {
+      const mat = new THREE.MeshStandardMaterial();
+      mat.color = new THREE.Color(0x000000);
+      mat.emissive = tint; mat.emissiveIntensity = params.barIntensity;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(b[3], b[4], 0.05), mat);
+      m.position.set(b[0], b[1], b[2]); m.rotation.y = b[5];
+      env.add(m);
+    });
+  envRT = pmrem.fromScene(env, 0.035);
+  scene.environment = envRT.texture;
+}
+buildEnvironment();
+
+/* ---------- Matière chrome noir/argenté ---------- */
+const chrome = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color(params.bodyColor),
+  metalness: params.metalness,
+  roughness: params.roughness,
+  clearcoat: params.clearcoat,
+  clearcoatRoughness: params.clearcoatRoughness,
+  envMapIntensity: params.envMapIntensity
+});
+
+/* ---------- Le logo « ·· » : 2 dalles biseautées ---------- */
+const group = new THREE.Group();
+scene.add(group);
+const p1 = new THREE.Mesh(new THREE.BufferGeometry(), chrome);
+const p2 = new THREE.Mesh(new THREE.BufferGeometry(), chrome);
+group.add(p1, p2);
+
+function buildLogo() {
+  const w = params.width;
+  const h = params.width * params.heightRatio;
+  const d = params.depth;
+  const r = Math.min(params.bevel, Math.min(w, h, d) / 2 - 0.001);
+  const geo = new RoundedBoxGeometry(w, h, d, 2, r);
+  p1.geometry.dispose(); p2.geometry.dispose();
+  p1.geometry = geo; p2.geometry = geo.clone();
+  const dx = (w + params.gap) / 2;
+  p1.position.set(-dx, 0, 0);
+  p2.position.set(dx, 0, 0);
+}
+
+function fitView() {
+  const aspect = window.innerWidth / window.innerHeight;
+  const w = params.width, h = params.width * params.heightRatio, d = params.depth;
+  const halfX = (w + params.gap / 2) + d * 0.5 + 0.6;
+  const halfY = h / 2 + d * 0.5 + 0.6;
+  const vFov = camera.fov * Math.PI / 180;
+  const z = Math.min(Math.max(Math.max(halfX / (Math.tan(vFov / 2) * aspect), halfY / Math.tan(vFov / 2)), 3), 22);
+  camera.position.set(0, 0, z);
+  controls.update();
+}
+
+function rebuild() { buildLogo(); fitView(); }
+rebuild();
+
+/* ---------- Parallaxe souris ---------- */
+const target = new THREE.Vector2(0, 0), mouse = new THREE.Vector2(0, 0);
+window.addEventListener('pointermove', function (e) {
+  target.x = (e.clientX / window.innerWidth) * 2 - 1;
+  target.y = (e.clientY / window.innerHeight) * 2 - 1;
+});
+
+/* ---------- GUI ---------- */
+const gui = new GUI({ title: 'Logo 3D — « ·· » chrome' });
+const fMat = gui.addFolder('Matière (noir / argenté)');
+fMat.addColor(params, 'bodyColor').name('corps (noir)').onChange(v => chrome.color.set(v));
+fMat.add(params, 'metalness', 0, 1, 0.01).onChange(v => chrome.metalness = v);
+fMat.add(params, 'roughness', 0, 0.4, 0.005).name('poli').onChange(v => chrome.roughness = v);
+fMat.add(params, 'clearcoat', 0, 1, 0.01).onChange(v => chrome.clearcoat = v);
+fMat.add(params, 'clearcoatRoughness', 0, 0.4, 0.005).name('clearcoat rough').onChange(v => chrome.clearcoatRoughness = v);
+fMat.add(params, 'envMapIntensity', 0, 3, 0.05).name('intensité reflets').onChange(v => chrome.envMapIntensity = v);
+
+const fLogo = gui.addFolder('Logo « ·· » (proportions)');
+fLogo.add(params, 'width', 0.6, 2.4, 0.01).name('largeur').onChange(rebuild);
+fLogo.add(params, 'heightRatio', 0.6, 1.4, 0.005).name('ratio H/L').onChange(rebuild);
+fLogo.add(params, 'gap', 0.2, 1.6, 0.01).name('écart').onChange(rebuild);
+fLogo.add(params, 'depth', 0.1, 1.4, 0.01).name('épaisseur').onChange(rebuild);
+fLogo.add(params, 'bevel', 0.005, 0.25, 0.005).name('arête (biseau)').onChange(rebuild);
+
+const fEnv = gui.addFolder('Reflets argentés');
+fEnv.addColor(params, 'envTop').name('dôme haut').onChange(buildEnvironment);
+fEnv.addColor(params, 'envBottom').name('dôme bas').onChange(buildEnvironment);
+fEnv.add(params, 'barIntensity', 0, 18, 0.5).name('barres (éclat)').onChange(buildEnvironment);
+fEnv.addColor(params, 'barTint').name('teinte barres').onChange(buildEnvironment);
+
+const fScene = gui.addFolder('Scène / rotation');
+fScene.add(params, 'exposure', 0.4, 2, 0.01).name('exposition').onChange(v => renderer.toneMappingExposure = v);
+fScene.addColor(params, 'background').name('fond').onChange(v => scene.background.set(v));
+fScene.add(params, 'autoRotate').name('rotation auto');
+fScene.add(params, 'rotSpeed', 0, 1.6, 0.05).name('vitesse rotation');
+fScene.add(params, 'tiltX', -0.6, 0.6, 0.01).name('inclinaison');
+fScene.add(params, 'floatAmount', 0, 0.3, 0.01).name('flottement');
+fScene.add(params, 'parallax', 0, 1.2, 0.05).name('parallaxe souris');
+
+/* ---------- Export GLB ---------- */
+function exportGLB() {
+  return new Promise(function (resolve, reject) {
+    const r = group.rotation.clone(), p = group.position.clone();
+    group.rotation.set(0, 0, 0); group.position.set(0, 0, 0);   // exporte le logo « droit »
+    const restore = function () { group.rotation.copy(r); group.position.copy(p); };
+    new GLTFExporter().parse(group,
+      function (res) { restore(); resolve(res); },
+      function (e) { restore(); reject(e); },
+      { binary: true, onlyVisible: true }
+    );
+  });
+}
+function downloadGLB() {
+  exportGLB().then(function (buf) {
+    const blob = new Blob([buf], { type: 'model/gltf-binary' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sense-logo-3d.glb';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+}
+// hook pour récupérer le binaire en base64 (génération du fichier hors navigateur)
+window.__glbBase64 = function () {
+  return exportGLB().then(function (buf) {
+    const bytes = new Uint8Array(buf); let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return { b64: btoa(bin), len: bytes.length };
+  });
+};
+
+const fExport = gui.addFolder('Export');
+fExport.add({ glb: downloadGLB }, 'glb').name('⬇ Exporter .glb');
+
+/* ---------- Boucle ---------- */
+const clock = new THREE.Clock();
+function tick() {
+  const t = clock.getElapsedTime();
+  mouse.x += (target.x - mouse.x) * 0.05;
+  mouse.y += (target.y - mouse.y) * 0.05;
+
+  group.position.y = Math.sin(t * 0.8) * params.floatAmount;
+  group.rotation.y = (params.autoRotate ? t * params.rotSpeed : 0) + mouse.x * 0.4 * params.parallax;
+  group.rotation.x = params.tiltX - mouse.y * 0.2 * params.parallax;
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+window.addEventListener('resize', function () {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  fitView();
+});
+</script>
+</body>
+</html>

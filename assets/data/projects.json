@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "nike", "client": "Nike", "title": "Air Max, hors-écran", "cat": "FOOH", "year": "2024",
+    "kpi": "2,3M", "kpiLabel": "VUES / 48H", "format": "FILM 4:3", "placeholder": false,
+    "cover": "assets/img/cases/nike.jpg", "video": "assets/video/cases/nike.mp4",
+    "objectif": "Faire exister la nouvelle Air Max dans la ville, au-delà de l'écran, et créer l'événement social.",
+    "concept": "Un FOOH cinématique : la sneaker prend vie sur les monuments parisiens, entre réel et CGI.",
+    "dispositif": "3D et motion produits en interne, déclinés en formats verticaux et amplifiés sur TikTok & Meta.",
+    "gallery": ["assets/img/cases/nike.jpg", "assets/img/showreel/frame-03-21s.jpg", "assets/img/showreel/frame-08-57s.jpg"],
+    "credits": { "Disciplines": "Stratégie · Production · 3D · Amplification", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "larocheposay", "client": "La Roche-Posay", "title": "Gaël Monfils", "cat": "Influence", "year": "2025",
+    "kpi": "1,3M", "kpiLabel": "VUES CUMULÉES", "format": "SOCIAL", "placeholder": true,
+    "cover": "assets/img/showreel/frame-07-50s.jpg",
+    "objectif": "Connecter la skincare à la performance sportive via un athlète iconique.",
+    "concept": "Gaël Monfils partage sa routine soin, entre exigence du sport et sincérité.",
+    "dispositif": "5 TikToks et 1 vidéo YouTube, déclinés sur les réseaux de l'athlète.",
+    "gallery": ["assets/img/showreel/frame-07-50s.jpg", "assets/img/showreel/frame-03-21s.jpg"],
+    "credits": { "Disciplines": "Influence · Production · Social", "Talent": "Gaël Monfils" }
+  },
+  {
+    "slug": "michaelcanitrot", "client": "Michaël Canitrot", "title": "Monumental Tour · Tour Eiffel", "cat": "Production", "year": "2024",
+    "kpi": "FILM", "kpiLabel": "ÉVÉNEMENT", "format": "VIDÉO", "placeholder": false,
+    "cover": "assets/img/cases/michaelcanitrot.jpg", "video": "assets/video/cases/michaelcanitrot.mp4",
+    "objectif": "Capturer un show son et lumière monumental et le transformer en récit social fort.",
+    "concept": "Un film performance qui sublime le patrimoine, rythmé pour les réseaux.",
+    "dispositif": "Captation multicam, montage cinématographique, déclinaisons verticales.",
+    "gallery": ["assets/img/cases/michaelcanitrot.jpg", "assets/img/showreel/frame-05-36s.jpg", "assets/img/showreel/frame-07-50s.jpg"],
+    "credits": { "Disciplines": "Production · Montage · Amplification", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "cacharel", "client": "Cacharel", "title": "Teaser SS25", "cat": "Production", "year": "2025",
+    "kpi": "FILM", "kpiLabel": "CAMPAGNE", "format": "VIDÉO", "placeholder": false,
+    "cover": "assets/img/cases/cacharel.jpg",
+    "objectif": "Annoncer la collection SS25 avec une signature visuelle moderne et désirable.",
+    "concept": "Un teaser mode épuré, couleurs douces, cadence pensée pour le feed.",
+    "dispositif": "Direction artistique, tournage studio, formats 9:16 et 1:1.",
+    "gallery": ["assets/img/cases/cacharel.jpg", "assets/img/showreel/frame-03-21s.jpg", "assets/img/showreel/frame-06-43s.jpg"],
+    "credits": { "Disciplines": "DA · Production · Social", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "sephora-dooh", "client": "Sephora", "title": "DOOH · Métro", "cat": "FOOH", "year": "2024",
+    "kpi": "DOOH", "kpiLabel": "OUT OF HOME", "format": "FILM", "placeholder": false,
+    "cover": "assets/img/cases/sephora-dooh.jpg",
+    "objectif": "Occuper l'espace urbain et prolonger la campagne en social.",
+    "concept": "Des visuels DOOH percutants, pensés mobiles dès la conception.",
+    "dispositif": "Création DOOH, captation terrain, reels de réassurance sociale.",
+    "gallery": ["assets/img/cases/sephora-dooh.jpg", "assets/img/showreel/frame-07-50s.jpg", "assets/img/showreel/frame-01-7s.jpg"],
+    "credits": { "Disciplines": "DOOH · Production · Social", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "pacorabanne", "client": "Paco Rabanne", "title": "Fame", "cat": "CGI", "year": "2024",
+    "kpi": "206K", "kpiLabel": "VUES RÉEL", "format": "CGI", "placeholder": false,
+    "cover": "assets/img/cases/pacorabanne.jpg", "video": "assets/video/cases/pacorabanne.mp4",
+    "objectif": "Donner une dimension spectaculaire et virale au parfum Fame.",
+    "concept": "Un univers CGI sensoriel, doré, taillé pour l'attention sociale.",
+    "dispositif": "Direction 3D, motion design, réel porté par Aminou VR (206K vues).",
+    "gallery": ["assets/img/cases/pacorabanne.jpg", "assets/img/showreel/frame-08-57s.jpg", "assets/img/showreel/frame-05-36s.jpg"],
+    "credits": { "Disciplines": "CGI · Motion · Social", "Talent": "Aminou VR", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "tommyhilfiger", "client": "Tommy Hilfiger", "title": "Noé × Tommy Jeans", "cat": "Influence", "year": "2024",
+    "kpi": "UGC", "kpiLabel": "CRÉATEUR", "format": "SOCIAL", "placeholder": false,
+    "cover": "assets/img/cases/tommyhilfiger.jpg",
+    "objectif": "Connecter la marque à la culture jeune via un créateur juste.",
+    "concept": "Une journée habillée Tommy avec Noé, contenu natif et sincère.",
+    "dispositif": "Casting, production légère, contenus UGC et reels.",
+    "gallery": ["assets/img/cases/tommyhilfiger.jpg", "assets/img/showreel/frame-06-43s.jpg", "assets/img/showreel/frame-03-21s.jpg"],
+    "credits": { "Disciplines": "Influence · UGC · Production", "Talent": "via Hiving" }
+  },
+  {
+    "slug": "starbucks", "client": "Starbucks", "title": "The Perfect Option", "cat": "CGI", "year": "2024",
+    "kpi": "15M", "kpiLabel": "VUES", "format": "FILM", "placeholder": false,
+    "cover": "assets/img/cases/starbucks.jpg", "video": "assets/video/cases/starbucks.mp4",
+    "objectif": "Faire de la boisson un objet de désir viral.",
+    "concept": "Un film gourmand qui détourne les codes urbains, pensé social.",
+    "dispositif": "Production, motion, amplification TikTok & Meta.",
+    "gallery": ["assets/img/cases/starbucks.jpg", "assets/img/showreel/frame-05-36s.jpg"],
+    "credits": { "Disciplines": "Production · Motion · Amplification", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "schott", "client": "Schott", "title": "Perfecto, l'icône", "cat": "Production", "year": "2024",
+    "kpi": "FILM", "kpiLabel": "MODE", "format": "VIDÉO", "placeholder": true,
+    "cover": "assets/img/showreel/frame-06-43s.jpg",
+    "objectif": "Raconter l'héritage du Perfecto à une audience jeune.",
+    "concept": "Un film mode brut et culturel, esthétique street.",
+    "dispositif": "Tournage studio, DA, formats verticaux.",
+    "gallery": ["assets/img/showreel/frame-06-43s.jpg", "assets/img/showreel/frame-01-7s.jpg"],
+    "credits": { "Disciplines": "DA · Production · Social", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "hm", "client": "H&M", "title": "Holiday", "cat": "Influence", "year": "2023",
+    "kpi": "UGC", "kpiLabel": "CRÉATEURS", "format": "SOCIAL", "placeholder": true,
+    "cover": "assets/img/showreel/frame-03-21s.jpg",
+    "objectif": "Activer la période fêtes avec des contenus désirables et nombreux.",
+    "concept": "Une campagne créateurs multi-profils, format reel.",
+    "dispositif": "Casting, production, coordination créateurs.",
+    "gallery": ["assets/img/showreel/frame-03-21s.jpg", "assets/img/showreel/frame-07-50s.jpg"],
+    "credits": { "Disciplines": "Influence · UGC", "Talent": "via Hiving" }
+  },
+  {
+    "slug": "kenzo-dome", "client": "Kenzo", "title": "Dôme", "cat": "TikTok", "year": "2024",
+    "kpi": "8,5M", "kpiLabel": "VUES", "format": "TIKTOK", "placeholder": true,
+    "cover": "assets/img/showreel/frame-06-43s.jpg",
+    "objectif": "Créer un moment TikTok natif autour de la marque.",
+    "concept": "Un format court rythmé, pensé pour la boucle.",
+    "dispositif": "Production sociale, montage, amplification.",
+    "gallery": ["assets/img/showreel/frame-06-43s.jpg", "assets/img/showreel/frame-08-57s.jpg"],
+    "credits": { "Disciplines": "Social · Production · Amplification", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "kenzo-pace", "client": "Kenzo", "title": "Pace", "cat": "Production", "year": "2024",
+    "kpi": "FILM", "kpiLabel": "CAMPAGNE", "format": "VIDÉO", "placeholder": true,
+    "cover": "assets/img/showreel/frame-05-36s.jpg",
+    "objectif": "Signer un film de marque élégant et social-ready.",
+    "concept": "Tempo maîtrisé, image léchée, déclinaisons verticales.",
+    "dispositif": "DA, tournage, post-production interne.",
+    "gallery": ["assets/img/showreel/frame-05-36s.jpg", "assets/img/showreel/frame-03-21s.jpg"],
+    "credits": { "Disciplines": "DA · Production", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "googlepixel8", "client": "Google", "title": "Pixel 8 × Lythan", "cat": "Production", "year": "2023",
+    "kpi": "1,3M", "kpiLabel": "VUES CUMULÉES", "format": "VIDÉO", "placeholder": false,
+    "cover": "assets/img/cases/googlepixel8.jpg", "video": "assets/video/cases/googlepixel8.mp4",
+    "objectif": "Mettre en scène les fonctionnalités du Pixel 8 de façon désirable.",
+    "concept": "Démonstration produit créative avec Lythan Cottaz, pensée social.",
+    "dispositif": "3 réels Instagram (227K, 243K et 466K) et 2 TikToks (224K et 160K), soit 1,32M de vues cumulées.",
+    "gallery": ["assets/img/cases/googlepixel8.jpg", "assets/img/showreel/frame-06-43s.jpg"],
+    "credits": { "Disciplines": "Production · Motion · Influence", "Talent": "Lythan Cottaz · via Hiving" }
+  },
+  {
+    "slug": "googlepixel7", "client": "Google", "title": "Pixel 7", "cat": "Production", "year": "2022",
+    "kpi": "FILM", "kpiLabel": "PRODUIT", "format": "VIDÉO", "placeholder": false,
+    "cover": "assets/img/cases/googlepixel7.jpg", "video": "assets/video/cases/googlepixel7.mp4",
+    "objectif": "Lancer le Pixel 7 avec une signature visuelle moderne.",
+    "concept": "Image produit premium, narration courte.",
+    "dispositif": "Production, motion design, social.",
+    "gallery": ["assets/img/cases/googlepixel7.jpg", "assets/img/showreel/frame-05-36s.jpg"],
+    "credits": { "Disciplines": "Production · Motion", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "jdsports", "client": "JD Sports", "title": "Drop", "cat": "Influence", "year": "2024",
+    "kpi": "UGC", "kpiLabel": "CRÉATEURS", "format": "SOCIAL", "placeholder": true,
+    "cover": "assets/img/showreel/frame-05-36s.jpg",
+    "objectif": "Faire vivre un drop sneaker en social, vite et fort.",
+    "concept": "Contenus créateurs streetwear, énergie communautaire.",
+    "dispositif": "Casting, production légère, reels.",
+    "gallery": ["assets/img/showreel/frame-05-36s.jpg", "assets/img/showreel/frame-08-57s.jpg"],
+    "credits": { "Disciplines": "Influence · UGC", "Talent": "via Hiving" }
+  },
+  {
+    "slug": "jott", "client": "JOTT", "title": "Just Over The Top", "cat": "Influence", "year": "2024",
+    "kpi": "UGC", "kpiLabel": "CRÉATEURS", "format": "SOCIAL", "placeholder": true,
+    "cover": "assets/img/showreel/frame-03-21s.jpg",
+    "objectif": "Installer la marque dans le quotidien lifestyle des créateurs.",
+    "concept": "Contenus natifs, ton léger, multi-profils.",
+    "dispositif": "Casting, production, coordination.",
+    "gallery": ["assets/img/showreel/frame-03-21s.jpg", "assets/img/showreel/frame-01-7s.jpg"],
+    "credits": { "Disciplines": "Influence · UGC", "Talent": "via Hiving" }
+  },
+  {
+    "slug": "placevendome", "client": "Place Vendôme", "title": "Holiday Lights", "cat": "FOOH", "year": "2023",
+    "kpi": "FOOH", "kpiLabel": "OUT OF HOME", "format": "FILM", "placeholder": true,
+    "cover": "assets/img/showreel/frame-05-36s.jpg",
+    "objectif": "Magnifier l'illumination des fêtes et la rendre virale.",
+    "concept": "Un FOOH féerique, image premium, format social.",
+    "dispositif": "Captation, motion, déclinaisons verticales.",
+    "gallery": ["assets/img/showreel/frame-05-36s.jpg", "assets/img/showreel/frame-07-50s.jpg"],
+    "credits": { "Disciplines": "FOOH · Production · Social", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "myfujifilm", "client": "myFUJIFILM", "title": "Souvenirs imprimés", "cat": "Influence", "year": "2024",
+    "kpi": "1,3M", "kpiLabel": "VUES TIKTOK", "format": "SOCIAL", "placeholder": false,
+    "cover": "assets/img/cases/myfujifilm.jpg", "video": "assets/video/cases/myfujifilm.mp4",
+    "objectif": "Valoriser l'impression photo auprès d'une audience jeune.",
+    "concept": "Contenus créateurs chaleureux, autour du souvenir.",
+    "dispositif": "Casting, production, TikTok porté par Noé (1,3M de vues).",
+    "gallery": ["assets/img/cases/myfujifilm.jpg", "assets/img/showreel/frame-06-43s.jpg"],
+    "credits": { "Disciplines": "Influence · UGC", "Talent": "Noé · via Hiving" }
+  },
+  {
+    "slug": "sandro-nigues", "client": "Sandro", "title": "Nigues × Sandro", "cat": "Influence", "year": "2025",
+    "kpi": "173K", "kpiLabel": "VUES RÉEL", "format": "SOCIAL", "placeholder": true,
+    "cover": "assets/img/showreel/frame-03-21s.jpg",
+    "objectif": "Ancrer Sandro dans la culture jeune avec un créateur au style affirmé.",
+    "concept": "Nigues porte la collection dans son quotidien, esthétique soignée et naturelle.",
+    "dispositif": "Réel Instagram natif, production légère, direction artistique mode.",
+    "gallery": ["assets/img/showreel/frame-03-21s.jpg", "assets/img/showreel/frame-06-43s.jpg"],
+    "credits": { "Disciplines": "Influence · Production", "Talent": "Nigues · via Hiving" }
+  },
+  {
+    "slug": "marly-axelauriant", "client": "Parfums de Marly", "title": "Axel Auriant", "cat": "Influence", "year": "2025",
+    "kpi": "45,8K", "kpiLabel": "VUES TIKTOK", "format": "TIKTOK", "placeholder": true,
+    "cover": "assets/img/showreel/frame-05-36s.jpg",
+    "objectif": "Incarner l'univers du parfum auprès d'une audience jeune et affinitaire.",
+    "concept": "Axel Auriant raconte le parfum comme un rôle, entre sincérité et élégance.",
+    "dispositif": "TikTok natif, production légère, ton complice.",
+    "gallery": ["assets/img/showreel/frame-05-36s.jpg", "assets/img/showreel/frame-07-50s.jpg"],
+    "credits": { "Disciplines": "Influence · Production", "Talent": "Axel Auriant · via Hiving" }
+  },
+  {
+    "slug": "sephora", "client": "Sephora", "title": "Dating", "cat": "Influence", "year": "2024",
+    "kpi": "+3300%", "kpiLabel": "VISITES", "format": "SOCIAL", "placeholder": false,
+    "cover": "assets/img/cases/sephora.jpg", "video": "assets/video/cases/sephora.mp4",
+    "objectif": "Générer du trafic en magasin via le social.",
+    "concept": "Une série sociale rythmée, animée par des créateurs.",
+    "dispositif": "Casting, production, amplification ciblée.",
+    "gallery": ["assets/img/cases/sephora.jpg", "assets/img/cases/sephora-dooh.jpg"],
+    "credits": { "Disciplines": "Influence · Retail · Amplification", "Talent": "via Hiving" }
+  },
+  {
+    "slug": "ecla2024", "client": "ECLA", "title": "Campus life 2024", "cat": "Influence", "year": "2024",
+    "kpi": "UGC", "kpiLabel": "CRÉATEURS", "format": "SOCIAL", "placeholder": false,
+    "cover": "assets/img/cases/ecla2024.jpg", "video": "assets/video/cases/ecla2024.mp4",
+    "objectif": "Donner envie de vivre l'expérience résidence étudiante.",
+    "concept": "Contenus lifestyle authentiques, vie de campus.",
+    "dispositif": "Casting étudiant, production, reels.",
+    "gallery": ["assets/img/cases/ecla2024.jpg", "assets/img/showreel/frame-03-21s.jpg"],
+    "credits": { "Disciplines": "Influence · Production", "Talent": "via Hiving" }
+  },
+  {
+    "slug": "ecla-villejuif", "client": "ECLA Villejuif", "title": "Résidence", "cat": "Production", "year": "2024",
+    "kpi": "FILM", "kpiLabel": "LIEU", "format": "VIDÉO", "placeholder": false,
+    "cover": "assets/img/cases/ecla-villejuif.jpg", "video": "assets/video/cases/ecla-villejuif.mp4",
+    "objectif": "Présenter le nouveau lieu et ses services avec désir.",
+    "concept": "Un film lieu lumineux, rythmé pour le social.",
+    "dispositif": "Tournage, montage, formats courts.",
+    "gallery": ["assets/img/cases/ecla-villejuif.jpg", "assets/img/showreel/frame-05-36s.jpg"],
+    "credits": { "Disciplines": "Production · Social", "Production": "SËNSE Studio · Clichy" }
+  },
+  {
+    "slug": "editionsleduc", "client": "Éditions Leduc", "title": "BookTok", "cat": "TikTok", "year": "2024",
+    "kpi": "BOOKTOK", "kpiLabel": "VUES", "format": "TIKTOK", "placeholder": true,
+    "cover": "assets/img/showreel/frame-03-21s.jpg",
+    "objectif": "Faire exister les sorties livres sur TikTok.",
+    "concept": "Formats BookTok natifs, ton complice.",
+    "dispositif": "Créateurs lecture, production sociale, montage.",
+    "gallery": ["assets/img/showreel/frame-03-21s.jpg", "assets/img/showreel/frame-01-7s.jpg"],
+    "credits": { "Disciplines": "Social · Influence", "Talent": "via Hiving" }
+  }
+]
