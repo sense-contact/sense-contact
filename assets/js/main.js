@@ -127,7 +127,7 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
     // ancien retour de contact.php (OVH), gardé pour les liens déjà envoyés
     if (/[?&]envoye=1/.test(location.search) && ok) { form.setAttribute('hidden', ''); ok.removeAttribute('hidden'); }
     if (/[?&]erreur=1/.test(location.search) && err) err.hidden = false;
-    // GitHub Pages n'exécute pas de PHP : le formulaire prépare un e-mail pré-rempli vers hello@sense.contact
+    // Site statique (Vercel) : le formulaire envoie via Formspree, avec repli sur un e-mail pré-rempli vers hello@sense.contact
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -149,9 +149,24 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
       }
       lines.push('', 'Message :', get('message') || '-');
       var subject = 'Demande site · ' + (createur ? 'Créateur' : 'Marque') + ' · ' + get('name') + (get('organisation') ? ' (' + get('organisation') + ')' : '');
-      location.href = 'mailto:hello@sense.contact?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      if (err) err.hidden = true;
-      if (ok) { form.setAttribute('hidden', ''); ok.removeAttribute('hidden'); ok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+      var mailto = 'mailto:hello@sense.contact?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      var done = function () {
+        if (err) err.hidden = true;
+        if (ok) { form.setAttribute('hidden', ''); ok.removeAttribute('hidden'); ok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+      };
+      // Envoi via Formspree (même service que besense.fr) ; si l'envoi échoue, repli sur l'e-mail pré-rempli
+      if (btn) btn.disabled = true;
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _subject: subject, email: get('email'), message: lines.join('\n') })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('envoi');
+        done();
+      }).catch(function () {
+        location.href = mailto;
+        if (err) err.hidden = false;
+      }).then(function () { if (btn) btn.disabled = false; });
     });
   }
 
