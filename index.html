@@ -29,13 +29,26 @@
 [
  {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": [
+   "Organization",
+   "ProfessionalService"
+  ],
   "@id": "https://www.sense.contact/#org",
   "name": "SËNSE",
+  "alternateName": [
+   "Sense",
+   "SENSE",
+   "Sense Paris",
+   "Sense agence",
+   "WeSense",
+   "besense"
+  ],
+  "legalName": "SENSE",
   "url": "https://www.sense.contact/",
   "logo": "https://www.sense.contact/assets/img/logo/sense-noir.png",
   "image": "https://www.sense.contact/assets/img/og-sense.jpg",
-  "description": "Agence social media à Paris : stratégie, contenus, influence et social ads.",
+  "description": "Sense (SËNSE), agence social media à Paris : stratégie social media, contenus et production, influence & UGC, social ads (TikTok, Meta, Snapchat), avec un studio de 190 m² à Clichy.",
+  "slogan": "Culture × performance. Born to be seen.",
   "email": "hello@sense.contact",
   "telephone": "+33 1 88 47 98 06",
   "foundingDate": "2022",
@@ -46,10 +59,117 @@
    "addressLocality": "Clichy",
    "addressCountry": "FR"
   },
+  "identifier": [
+   {
+    "@type": "PropertyValue",
+    "propertyID": "SIREN",
+    "value": "918449158"
+   }
+  ],
+  "vatID": "FR18918449158",
+  "areaServed": [
+   {
+    "@type": "City",
+    "name": "Paris"
+   },
+   {
+    "@type": "Country",
+    "name": "France"
+   }
+  ],
+  "knowsAbout": [
+   "Stratégie social media",
+   "TikTok",
+   "Instagram",
+   "Influence",
+   "UGC",
+   "Meta Ads",
+   "TikTok Ads",
+   "Production vidéo",
+   "FOOH"
+  ],
   "sameAs": [
    "https://www.instagram.com/wesense/",
    "https://www.linkedin.com/company/s%C3%ABnse/"
-  ]
+  ],
+  "hasOfferCatalog": {
+   "@type": "OfferCatalog",
+   "name": "Services de Sense (SËNSE)",
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Agence social media à Paris",
+      "url": "https://www.sense.contact/agence-social-media-paris/",
+      "description": "Stratégie social media, ligne éditoriale, formats et animation des comptes (TikTok, Instagram, LinkedIn…).",
+      "provider": {
+       "@id": "https://www.sense.contact/#org"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Agence TikTok à Paris",
+      "url": "https://www.sense.contact/agence-tiktok-paris/",
+      "description": "Stratégie, contenus et campagnes TikTok (Spark Ads).",
+      "provider": {
+       "@id": "https://www.sense.contact/#org"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Influence & UGC",
+      "url": "https://www.sense.contact/agence-influence-ugc/",
+      "description": "Casting et activation de créateurs (talents Hiving, Hiving Food et créateurs partenaires), contenus UGC.",
+      "provider": {
+       "@id": "https://www.sense.contact/#org"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Social ads (TikTok, Meta, Snapchat)",
+      "url": "https://www.sense.contact/agence-social-ads/",
+      "description": "Campagnes TikTok Ads, Meta Ads et Snap Ads : structure, audiences, tracking, optimisation chaque semaine.",
+      "provider": {
+       "@id": "https://www.sense.contact/#org"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Studio de production de contenus",
+      "url": "https://www.sense.contact/studio-production-contenu/",
+      "description": "Vidéos verticales, séries, photo, motion et 3D, tournées dans un studio de 190 m² à Clichy.",
+      "provider": {
+       "@id": "https://www.sense.contact/#org"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.sense.contact/#website",
+  "url": "https://www.sense.contact/",
+  "name": "SËNSE",
+  "alternateName": "Sense",
+  "publisher": {
+   "@id": "https://www.sense.contact/#org"
+  },
+  "inLanguage": "fr-FR"
  },
  {
   "@context": "https://schema.org",
