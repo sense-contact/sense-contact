@@ -117,7 +117,7 @@
     var p=data[i];
     var creditsTxt=Object.keys(p.credits||{}).map(function(k){return k+': '+p.credits[k];}).join('\n');
     $('#editor').innerHTML=
-      '<h2>'+(p.client||'Nouveau projet')+'</h2><p class="hint">Slug : <code>'+enc(p.slug)+'</code> · ouvre <a href="case.html?slug='+encodeURIComponent(p.slug)+'" target="_blank">la page cas ↗</a></p>'+
+      '<h2>'+(p.client||'Nouveau projet')+'</h2><p class="hint">Slug : <code>'+enc(p.slug)+'</code> · ouvre <a href="/projets/'+encodeURIComponent(p.slug)+'/" target="_blank">la page projet ↗</a> (après export du JSON : relancer <code>node scripts/build-projets.mjs</code>)</p>'+
       '<div class="grid2">'+field('Client','client','Nike')+field('Titre','title','Air Max, hors-écran')+'</div>'+
       '<div class="grid2">'+field('Slug (url)','slug','nike')+
         '<div><label>Catégorie</label><select data-k="cat">'+CATS.map(function(c){return '<option '+(c===p.cat?'selected':'')+'>'+c+'</option>';}).join('')+'</select></div></div>'+

@@ -1,39 +1,49 @@
-# SËNSE
+# SËNSE (Sense)
 
-> SËNSE est une agence social media à Paris (Clichy), créée en 2022. Elle fait des contenus que les gens regardent et des ads qui rapportent : stratégie social media, production de contenus, influence & UGC et social ads (TikTok, Meta, Snapchat), avec une seule équipe et un studio de 190 m² sous le même toit.
+> SËNSE, aussi écrit Sense ou SENSE (compte Instagram @wesense), est une agence social media à Paris (Clichy), créée en 2022. Elle fait des contenus que les gens regardent et des ads qui rapportent : stratégie social media, contenus et production, influence & UGC et social ads (TikTok, Meta, Snapchat), avec une seule équipe et un studio de 190 m² sous le même toit.
 
-Méthode : on produit, on teste, on amplifie ce qui marche. Chaque mois, l'agence produit 6 à 18 contenus, regarde ce que le public garde, puis met le budget publicitaire derrière les meilleurs (Spark Ads, dark posts). Les résultats sont suivis en temps réel et revus chaque mois avec le client.
+Site officiel : https://www.sense.contact/ (version longue pour les IA : https://www.sense.contact/llms-full.txt)
 
-Signature : Culture × performance. Born to be seen.
+## Identité
+
+- Nom : SËNSE (avec tréma). Graphies courantes : Sense, SENSE.
+- Création : 2022. Plus de 50 marques accompagnées, dont 15 internationales ; 100M+ de vues générées sur 12 mois.
+- Maison commune à Clichy avec Hiving (talents lifestyle et sport) et Hiving Food (créateurs food) : trois plateaux et un studio photo, 190 m² au total.
+- Signature : Culture × performance. Born to be seen.
+
+## Méthode
+
+On produit, on teste, on amplifie ce qui marche. Chaque mois, l'agence produit 6 à 18 contenus, regarde ce que le public garde, puis met le budget publicitaire derrière les meilleurs (Spark Ads, dark posts). Les résultats sont suivis en temps réel sur un espace de suivi et revus chaque mois avec le client. Engagement de 3 mois minimum.
 
 ## Services
 
-- [Stratégie social media](https://www.sense.contact/expertise.html) : audit social et ads, choix des plateformes, ligne éditoriale, formats signatures, calendrier.
-- [Contenus & production](https://www.sense.contact/expertise.html) : vidéos verticales, séries, micro-trottoirs, photo, motion et 3D, community management. Tournages en studio, chez le client ou en extérieur.
-- [Influence & UGC](https://www.sense.contact/expertise.html) : créateurs exclusifs de Hiving (lifestyle, sport) et Hiving Food (food), plus 250 créateurs partenaires. Casting, brief, validation des scripts, diffusion organique et paid.
-- [Social ads](https://www.sense.contact/expertise.html) : campagnes TikTok, Meta et Snapchat, structure, audiences, tracking et conversions, optimisation chaque semaine. Pilotage des ads seul possible.
-- Formats d'accompagnement mensuels : Démarrer (6 contenus / mois), Tester (12 contenus / mois), Accélérer (18 contenus / mois). Engagement 3 mois.
+- [Agence social media à Paris](https://www.sense.contact/agence-social-media-paris/) : audit social et ads, choix des plateformes, ligne éditoriale, formats signatures, calendrier, community management.
+- [Agence TikTok à Paris](https://www.sense.contact/agence-tiktok-paris/) : stratégie, contenus verticaux et campagnes TikTok (Spark Ads).
+- [Agence influence & UGC](https://www.sense.contact/agence-influence-ugc/) : talents exclusifs de Hiving et Hiving Food, plus 250 créateurs partenaires. Casting, brief, validation des scripts, diffusion organique et paid.
+- [Agence social ads](https://www.sense.contact/agence-social-ads/) : campagnes TikTok, Meta et Snapchat, structure, audiences, tracking et conversions, optimisation chaque semaine. Pilotage des ads seul possible.
+- [Studio de production de contenus](https://www.sense.contact/studio-production-contenu/) : vidéos verticales, séries, micro-trottoirs, photo, motion et 3D, tournées en studio à Clichy, chez le client ou en extérieur.
+- Formats d'accompagnement mensuels : Démarrer (6 contenus / mois), Tester (12 contenus / mois), Accélérer (18 contenus / mois).
 
 ## Résultats clients
 
-- Talia (lancement d'école) : 4 250 formulaires en 90 jours, CPM à 1,20 €.
+- Talia (lancement d'école, social ads) : 4 250 formulaires en 90 jours, CPM à 1,20 €.
 - Sephora (marque employeur) : +3 300 % de visites sur le site carrière par rapport à l'année précédente.
 - MyFujifilm (stratégie & ads) : 110 000 visites sur le site à 0,14 € le clic.
 - Excelia (Parcoursup) : +50 % de dossiers déposés par rapport à l'année précédente.
-- Plus de 50 marques accompagnées, dont Sephora, Nike, Starbucks, Kenzo, Google Pixel, La Roche-Posay, Paco Rabanne, Libon, ECLA, Hippopotamus.
+
 
 ## Pages
 
 - [Accueil](https://www.sense.contact/) : positionnement, méthode, chiffres clés, FAQ.
 - [Expertise](https://www.sense.contact/expertise.html) : les 4 métiers, la façon de travailler, les cas chiffrés, les formats d'accompagnement.
-- [Projets](https://www.sense.contact/projects.html) : 25 projets clients avec le brief, ce qui a été fait et les résultats.
+- [Projets](https://www.sense.contact/projects.html) : projets clients avec le brief, ce qui a été fait et les résultats.
 - [À propos](https://www.sense.contact/about.html) : l'agence, ses valeurs, la maison à Clichy partagée avec Hiving et Hiving Food.
 - [Contact](https://www.sense.contact/contact.html) : demande d'audit gratuit de 30 minutes des réseaux sociaux d'une marque.
 
 ## Contact
 
 - Adresse : Studio Concept, 4 rue Mozart, 92110 Clichy (aux portes de Paris), France
-- Email : hello@sense.contact
+- E-mail : hello@sense.contact
 - Téléphone : +33 1 88 47 98 06
 - Instagram : https://www.instagram.com/wesense/
 - LinkedIn : https://www.linkedin.com/company/s%C3%ABnse/

@@ -1,6 +1,8 @@
 /* ============================================================
    SËNSE — projets & cas, pilotés par assets/data/projects.json
-   (grille filtrable + page cas dynamique : case.html?slug=…)
+   (grille filtrable + page cas dynamique : case.html?slug=…,
+    désormais redirigée vers les pages statiques /projets/<slug>/
+    générées par scripts/build-projets.mjs)
    ============================================================ */
 (function () {
   'use strict';
@@ -15,7 +17,7 @@
     var grid = document.getElementById('projGrid');
     if (!grid) return;
     grid.innerHTML = list.map(function (p) {
-      return '<a href="case.html?slug=' + encodeURIComponent(p.slug) + '" class="proj" data-cat="' + esc(p.cat) + '">' +
+      return '<a href="/projets/' + encodeURIComponent(p.slug) + '/" class="proj" data-cat="' + esc(p.cat) + '">' +
         '<img src="' + esc(p.cover) + '" alt="' + esc(p.client + ' · ' + p.title) + '" loading="lazy">' +
         '<div class="topbar"><span>[ ' + esc(p.format || p.cat) + ' ]</span><span class="cat">' + esc(p.cat) + '</span></div>' +
         '<div class="big">' + esc(p.kpi) + '</div>' +
@@ -91,7 +93,7 @@
 
       '<section class="section section--paper" style="padding:70px var(--pad);"><div class="wrap credits">' + credits + '</div></section>' +
 
-      '<a href="case.html?slug=' + encodeURIComponent(next.slug) + '" class="nextproj"><div class="row">' +
+      '<a href="/projets/' + encodeURIComponent(next.slug) + '/" class="nextproj"><div class="row">' +
         '<div><span class="mono blue" style="font-size:12px;letter-spacing:.14em;">PROJET SUIVANT</span><div class="big">' + esc(next.client) + ' · ' + esc(next.title) + '</div></div>' +
         '<span class="arr">→</span></div></a>';
   }

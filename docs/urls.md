@@ -7,4 +7,42 @@ Ne jamais casser une de ces adresses sans page de redirection (voir CLAUDE.md §
 - https://www.sense.contact/projects.html
 - https://www.sense.contact/about.html
 - https://www.sense.contact/contact.html
+- https://www.sense.contact/case.html (anciennes fiches projet `case.html?slug=X` : redirigées en JavaScript vers `/projets/X/` depuis le 2026-12-01, page en noindex)
+
+## Pages projet statiques (depuis le 2026-12-01)
+
+Générées par `scripts/build-projets.mjs` depuis `assets/data/projects.json` (liste détaillée : `docs/new-urls-projets.txt`). Les projets `placeholder: true` ont leur page en noindex.
+
+- https://www.sense.contact/projets/nike/
+- https://www.sense.contact/projets/larocheposay/ (noindex)
+- https://www.sense.contact/projets/michaelcanitrot/
+- https://www.sense.contact/projets/cacharel/
+- https://www.sense.contact/projets/sephora-dooh/
+- https://www.sense.contact/projets/pacorabanne/
+- https://www.sense.contact/projets/tommyhilfiger/
+- https://www.sense.contact/projets/starbucks/
+- https://www.sense.contact/projets/schott/ (noindex)
+- https://www.sense.contact/projets/hm/ (noindex)
+- https://www.sense.contact/projets/kenzo-dome/ (noindex)
+- https://www.sense.contact/projets/kenzo-pace/ (noindex)
+- https://www.sense.contact/projets/googlepixel8/
+- https://www.sense.contact/projets/googlepixel7/
+- https://www.sense.contact/projets/jdsports/ (noindex)
+- https://www.sense.contact/projets/jott/ (noindex)
+- https://www.sense.contact/projets/placevendome/ (noindex)
+- https://www.sense.contact/projets/myfujifilm/
+- https://www.sense.contact/projets/sandro-nigues/ (noindex)
+- https://www.sense.contact/projets/marly-axelauriant/ (noindex)
+- https://www.sense.contact/projets/sephora/
+- https://www.sense.contact/projets/ecla2024/
+- https://www.sense.contact/projets/ecla-villejuif/
+- https://www.sense.contact/projets/editionsleduc/ (noindex)
 - https://www.sense.contact/case.html (fiches projet, ouvertes avec un paramètre)
+
+Pages services (ajoutées le 2026-12-01, à reporter dans sitemap.xml) :
+
+- https://www.sense.contact/agence-social-media-paris/
+- https://www.sense.contact/agence-tiktok-paris/
+- https://www.sense.contact/agence-influence-ugc/
+- https://www.sense.contact/agence-social-ads/
+- https://www.sense.contact/studio-production-contenu/

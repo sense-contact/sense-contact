@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><!-- page interne : hors Google -->
+<script>/* ancienne adresse case.html?slug=X -> page statique /projets/X/ */(function(){var s=new URLSearchParams(location.search).get('slug');if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/projets/'+s+'/');})();</script>
+<meta name="robots" content="noindex,follow"><!-- ancienne page dynamique : redirige vers /projets/<slug>/ -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SËNSE · Cas</title>
 <meta name="description" content="Cas démonstratif SËNSE — campagnes culturelles et performantes pour les marques.">
@@ -54,6 +55,6 @@
 </footer>
 
 <script src="assets/js/main.js?v=17" defer></script>
-<script src="assets/js/cases.js?v=2" defer></script>
+<script src="assets/js/cases.js?v=3" defer></script>
 </body>
 </html>
