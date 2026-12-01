@@ -45,7 +45,10 @@ const rootPath = (src) => (/^https?:/i.test(src) ? src : '/' + String(src).repla
 const isVid = (s) => /\.(mp4|webm|mov)($|\?)/i.test(s || '');
 const pageUrl = (p) => `${SITE}/projets/${p.slug}/`;
 const pagePath = (p) => `/projets/${p.slug}/`;
-const indexable = (p) => !p.placeholder;
+// Une fiche n'entre dans Google que si son contenu est validé par Maxime ou Antonin :
+// ajouter "valide": true au projet dans projects.json, puis relancer ce script.
+// (projects.json contient pour l'instant des cas démonstratifs, en partie différents de showcase.js.)
+const indexable = (p) => !p.placeholder && p.valide === true;
 
 function cut(s, max) {
   s = String(s).replace(/\s+/g, ' ').trim();
@@ -378,7 +381,7 @@ let html = fs.readFileSync(projectsHtml, 'utf8');
 const a = html.indexOf(START), b = html.indexOf(END);
 if (a >= 0 && b > a) {
   const cards = list.filter(indexable).map((p) => '      ' + card(p)).join('\n');
-  const block = `${START} (généré par scripts/build-projets.mjs, ne pas modifier à la main) -->
+  const block = !cards ? `${START} (généré par scripts/build-projets.mjs : aucune fiche validée pour l'instant) -->\n` : `${START} (généré par scripts/build-projets.mjs, ne pas modifier à la main) -->
 <section style="padding:20px var(--pad) 80px;" aria-labelledby="fiches-titre">
   <div class="wrap">
     <div class="shead" style="align-items:baseline;margin-bottom:24px;"><h2 id="fiches-titre" style="font-size:24px;">FICHES PROJETS</h2><span class="mono blue" style="font-size:11px;letter-spacing:.12em;">${list.filter(indexable).length} CAS DÉTAILLÉS</span></div>
