@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow"><!-- page interne : hors Google -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SËNSE — signe 3D</title>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --blue:#1500FF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;overflow:hidden;background:var(--ink);}
+  #stage{
+    position:fixed;inset:0;
+    background:
+      radial-gradient(120% 90% at 50% 38%, #16161c 0%, #0c0c0f 46%, #060607 100%);
+    cursor:grab;
+  }
+  #stage:active{cursor:grabbing;}
+  canvas{display:block;}
+  /* léger grain pour casser les dégradés (look premium, anti-banding) */
+  #grain{
+    position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="grain"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const BLUE = 0x1500ff;
+const stage = document.getElementById('stage');
+
+// ---------- Renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(stage.clientWidth, stage.clientHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+// ---------- Scene & camera ----------
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, stage.clientWidth/stage.clientHeight, 0.1, 100);
+camera.position.set(0, 0.35, 7.2);
+
+// ---------- Environnement (reflets PBR) ----------
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// ---------- Géométrie : les deux points (proportions du logo 94×85) ----------
+// Carré du logo : 93.89 large × 85.26 haut, écart ≈ 50  →  on garde le ratio.
+const W = 1.0, H = 0.91, D = 1.0, GAP = 0.56;
+const geo = new RoundedBoxGeometry(W, H, D, 6, 0.13);
+
+// Matériau « porcelaine » : blanc cassé, clearcoat brillant
+const matWhite = new THREE.MeshPhysicalMaterial({
+  color: 0xf4f5f7,
+  metalness: 0.0,
+  roughness: 0.28,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.18,
+  reflectivity: 0.6,
+  envMapIntensity: 1.15,
+});
+
+const group = new THREE.Group();
+const offset = (W + GAP) / 2;
+
+const left  = new THREE.Mesh(geo, matWhite);
+left.position.x = -offset;
+const right = new THREE.Mesh(geo, matWhite);
+right.position.x =  offset;
+
+[left, right].forEach(m => { m.castShadow = true; m.receiveShadow = true; group.add(m); });
+group.rotation.x = -0.12;
+scene.add(group);
+
+// ---------- Lumières ----------
+const key = new THREE.DirectionalLight(0xffffff, 3.2);
+key.position.set(3.2, 5.5, 4.0);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 1; key.shadow.camera.far = 20;
+key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+key.shadow.bias = -0.0004;
+key.shadow.radius = 6;
+scene.add(key);
+
+// accent bleu électrique #1500FF — rim light arrière qui signe la marque
+const blueRim = new THREE.SpotLight(BLUE, 26, 20, Math.PI/4.5, 0.8, 1.2);
+blueRim.position.set(-5.5, 2.2, -4.2);
+blueRim.target = group;
+scene.add(blueRim);
+
+const fill = new THREE.DirectionalLight(0xc4ccff, 0.35);
+fill.position.set(-2.0, 1.5, 3.0);
+scene.add(fill);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+
+// ---------- Ombre de contact (plan invisible) ----------
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40),
+  new THREE.ShadowMaterial({ opacity: 0.28 })
+);
+floor.rotation.x = -Math.PI/2;
+floor.position.y = -1.15;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// ---------- Interaction : parallaxe souris + balancement au repos ----------
+// On anime le GROUPE (pas la caméra) : les deux points restent toujours
+// lisibles côte à côte, jamais superposés.
+const SWAY_Y = 0.42;   // amplitude azimut (rad)
+const SWAY_X = 0.10;   // amplitude tangage (rad)
+const pointer = { x: 0, y: 0, active: false };
+let lastMove = 0;
+
+function setPointer(e){
+  const r = stage.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width  * 2 - 1;
+  const py = (e.clientY - r.top)  / r.height * 2 - 1;
+  pointer.x = Math.max(-1, Math.min(1, px));
+  pointer.y = Math.max(-1, Math.min(1, py));
+  pointer.active = true;
+  lastMove = performance.now();
+}
+stage.addEventListener('pointermove', setPointer);
+stage.addEventListener('pointerleave', () => { pointer.active = false; });
+
+// ---------- Resize ----------
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', resize);
+
+// ---------- Boucle ----------
+const clock = new THREE.Clock();
+const BASE_X = -0.12;
+let curY = 0, curX = BASE_X;
+function tick(){
+  const t = clock.getElapsedTime();
+  const idle = performance.now() - lastMove > 600;
+
+  // cible : souris si active/récente, sinon balancement sinusoïdal doux
+  let tgtY, tgtX;
+  if (pointer.active && !idle){
+    tgtY =  pointer.x * SWAY_Y;
+    tgtX =  BASE_X + pointer.y * SWAY_X;
+  } else {
+    tgtY = Math.sin(t * 0.45) * SWAY_Y * 0.9;
+    tgtX = BASE_X + Math.sin(t * 0.32) * SWAY_X * 0.6;
+  }
+  // interpolation douce (damping)
+  curY += (tgtY - curY) * 0.045;
+  curX += (tgtX - curX) * 0.045;
+  group.rotation.y = curY;
+  group.rotation.x = curX;
+  // respiration : léger flottement vertical
+  group.position.y = Math.sin(t * 0.8) * 0.035;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
