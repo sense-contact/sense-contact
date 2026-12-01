@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-01 · Maxime (avec Claude) · SEO : 5 pages services indexables (`/agence-social-media-paris/`, `/agence-tiktok-paris/`, `/agence-influence-ugc/`, `/agence-social-ads/`, `/studio-production-contenu/`), titres avec « Sense » sans tréma, JSON-LD Service + FAQPage + BreadcrumbList, textes repris des pages existantes uniquement. Liens vers ces pages sous les panneaux d'expertise.html et colonne « Expertises » dans le pied de page des 5 pages. URLs listées dans `docs/urls.md` et `docs/new-urls-services.txt` (sitemap.xml non modifié, à mettre à jour). CSS et JS inchangés.
+
 - 2026-12-01 · Maxime (avec Claude) · Passage de GitHub Pages à Vercel (équipe SENSE, projet `sense-contact`) : DNS OVH basculés (`@` A 216.150.1.1, `www` CNAME Vercel, AAAA GitHub retirées), redirections OVH me2024 et 3d-casestudy et entrée `ftp` supprimées. `CNAME` et `.nojekyll` retirés (inutiles sur Vercel). Formulaire de contact branché sur Formspree avec repli e-mail ; `main.js?v=17`. Lien Hiving Studio vers hivingstudio.fr. CLAUDE.md mis à jour.
 
 - 2026-12-01 · Maxime (avec Claude) · Import du site OVH (branche `import-site`, poussée depuis le Mac de Maxime) fusionné dans `main`. Adaptations pour GitHub Pages : `CNAME` = www.sense.contact (adresse canonique du site) ; `.htaccess` et `contact.php` (inopérants sur GitHub Pages) déplacés dans `docs/` pour mémoire ; le formulaire de contact prépare désormais un e-mail pré-rempli vers hello@sense.contact ; `main.js?v=16` ; robots.txt exclut admin.html et lab/. Liste des URL dans `docs/urls.md`.
