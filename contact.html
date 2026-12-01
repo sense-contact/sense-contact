@@ -65,8 +65,8 @@
         <button class="tab" data-tab="createurs">CRÉATEURS</button>
       </div>
 
-      <!-- Envoi : contact.php (même dossier) envoie la demande à hello@sense.contact. Sans JS, le POST part en direct. -->
-      <form class="cform" data-contact-form action="contact.php" method="post">
+      <!-- Envoi : le formulaire prépare un e-mail pré-rempli vers hello@sense.contact (assets/js/main.js) ; GitHub Pages n'exécute pas de PHP. -->
+      <form class="cform" data-contact-form action="mailto:hello@sense.contact" method="post" enctype="text/plain">
         <div class="hp" aria-hidden="true"><label for="cf-web">Site web</label><input id="cf-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" name="audience" value="marques" data-audience-field>
         <label for="cf-name">NOM</label>
@@ -100,12 +100,12 @@
         <label for="cf-msg">UN MOT SUR VOTRE PROJET</label>
         <textarea id="cf-msg" rows="3" name="message" placeholder="Objectifs, timing, contexte…" data-msg-input></textarea>
         <button type="submit">Demander mon audit →</button>
-        <p class="form-err" data-form-err hidden>L'envoi n'a pas marché. Écrivez-nous directement à <a href="mailto:hello@sense.contact">hello@sense.contact</a>.</p>
+        <p class="form-err" data-form-err hidden>Votre messagerie ne s'est pas ouverte. Écrivez-nous directement à <a href="mailto:hello@sense.contact">hello@sense.contact</a>.</p>
       </form>
 
       <div class="form-ok" data-form-ok hidden>
-        <div class="big">Merci, c'est noté.</div>
-        <p>On analyse vos comptes avant de vous recontacter pour fixer l'audit. Une question d'ici là : <a href="mailto:hello@sense.contact">hello@sense.contact</a>.</p>
+        <div class="big">Votre e-mail est prêt.</div>
+        <p>Votre messagerie s'ouvre avec votre demande pré-remplie : il ne reste qu'à l'envoyer. Si rien ne s'ouvre, écrivez-nous directement à <a href="mailto:hello@sense.contact">hello@sense.contact</a>.</p>
       </div>
     </div>
 
@@ -131,6 +131,6 @@
   <div class="footer__bottom"><span>©<span data-year>2025</span> SËNSE · TOUS DROITS RÉSERVÉS</span><span>ON PRODUIT. ON TESTE. ON AMPLIFIE CE QUI MARCHE.</span></div>
 </footer>
 
-<script src="assets/js/main.js?v=15" defer></script>
+<script src="assets/js/main.js?v=16" defer></script>
 </body>
 </html>

@@ -124,21 +124,34 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
     var ok = document.querySelector('[data-form-ok]');
     var err = document.querySelector('[data-form-err]');
     var btn = form.querySelector('button[type="submit"]');
-    // retour d'un envoi sans JavaScript (contact.php redirige avec ?envoye=1 ou ?erreur=1)
+    // ancien retour de contact.php (OVH), gardé pour les liens déjà envoyés
     if (/[?&]envoye=1/.test(location.search) && ok) { form.setAttribute('hidden', ''); ok.removeAttribute('hidden'); }
     if (/[?&]erreur=1/.test(location.search) && err) err.hidden = false;
+    // GitHub Pages n'exécute pas de PHP : le formulaire prépare un e-mail pré-rempli vers hello@sense.contact
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!window.fetch || !window.FormData) { form.submit(); return; }
-      var label = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Envoi…'; if (err) err.hidden = true;
-      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-          if (!res.ok) throw new Error('send');
-          if (ok) { form.setAttribute('hidden', ''); ok.removeAttribute('hidden'); ok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
-        })
-        .catch(function () { if (err) err.hidden = false; btn.disabled = false; btn.textContent = label; });
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var fd = new FormData(form);
+      if ((fd.get('website') || '') !== '') return;   // pot de miel : robot
+      var get = function (k) { return String(fd.get(k) || '').trim(); };
+      var createur = get('audience') === 'createurs';
+      var besoins = fd.getAll('besoin[]').join(', ');
+      var lines = [
+        'Type : ' + (createur ? 'Créateur' : 'Marque'),
+        'Nom : ' + get('name'),
+        (createur ? 'Compte : ' : 'Marque : ') + (get('organisation') || '-'),
+        'E-mail : ' + get('email')
+      ];
+      if (!createur) {
+        lines.push('Besoins : ' + (besoins || '-'));
+        lines.push('Budget/mois : ' + (get('budget') ? get('budget') + ' (hors média)' : '-'));
+        lines.push('Comptes : ' + (get('comptes') || '-'));
+      }
+      lines.push('', 'Message :', get('message') || '-');
+      var subject = 'Demande site · ' + (createur ? 'Créateur' : 'Marque') + ' · ' + get('name') + (get('organisation') ? ' (' + get('organisation') + ')' : '');
+      location.href = 'mailto:hello@sense.contact?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      if (err) err.hidden = true;
+      if (ok) { form.setAttribute('hidden', ''); ok.removeAttribute('hidden'); ok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
     });
   }
 

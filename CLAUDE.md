@@ -12,21 +12,25 @@ Ce fichier est lu automatiquement par Claude Code au début de chaque session. C
 
 - SËNSE est une société **distincte de Hiving** : organisation GitHub `sense-contact` à part, rien chez Hiving (ni GitHub `hivingweb`, ni équipe Vercel « Hiving », ni base Supabase du CRM Hiving).
 - Le site est servi par **GitHub Pages** depuis la branche `main`, dossier racine. Pousser sur `main` = mettre en ligne sur sense.contact en 1 à 2 minutes.
-- Le fichier `CNAME` (contenu : `sense.contact`) et le fichier `.nojekyll` doivent rester à la racine : sans eux, le domaine ou certains fichiers ne fonctionnent plus.
+- Adresse officielle : **https://www.sense.contact/** (balises canonical, sitemap). GitHub Pages redirige sense.contact vers www.
+- Le fichier `CNAME` (contenu : `www.sense.contact`) et le fichier `.nojekyll` doivent rester à la racine : sans eux, le domaine ou certains fichiers ne fonctionnent plus.
+- GitHub Pages n'exécute ni PHP ni `.htaccess` : l'ancien `.htaccess` et l'ancien `contact.php` d'OVH sont gardés pour mémoire dans `docs/`. Le formulaire de contact prépare un e-mail pré-rempli vers hello@sense.contact (`assets/js/main.js`) ; brancher un service d'envoi tiers demande l'accord de Maxime.
+- Après une modification de `assets/js/main.js` ou `assets/css/styles.css`, augmenter le numéro `?v=` dans toutes les pages.
+- `admin.html` est un outil interne d'édition de `assets/data/projects.json` (sans mot de passe, sans secret) ; `lab/` contient des essais. Les deux sont exclus des moteurs (robots.txt).
 - Pas de dépendance ni d'étape de construction ajoutée sans la justifier en une phrase dans le commit.
 - Les fichiers de plus de 15 Mo (vidéos) ne vont pas dans Git : héberger ailleurs et mettre l'adresse dans le code.
 
 ## 3. DNS et e-mails (zone OVH de sense.contact)
 
 - **Les e-mails de sense.contact sont chez Google Workspace** : ne jamais toucher aux enregistrements **MX, SPF (TXT v=spf1), DKIM, DMARC**, ni à la vérification Google (TXT google-site-verification).
-- Le site n'utilise que : `@` en A vers les 4 adresses de GitHub Pages (et AAAA vers GitHub en IPv6), `www` vers GitHub Pages.
+- Le site n'utilise que : `@` en A vers les adresses de GitHub Pages (et AAAA vers GitHub en IPv6), `www` vers GitHub Pages.
 - Les sous-domaines de redirection (me2024, 3d-casestudy, etc., vers des présentations Canva) sont des redirections OVH : ne pas les modifier.
 - Toute autre question DNS : demander à Maxime.
 
 ## 4. Règles de contenu et SEO
 
 1. Ne jamais casser une URL existante : une page renommée ou supprimée reçoit une page de redirection (meta refresh + lien canonique vers la nouvelle adresse), listée dans `docs/urls.md`.
-2. `sitemap.xml` à jour (adresses absolues en `https://sense.contact/…`).
+2. `sitemap.xml` à jour (adresses absolues en `https://www.sense.contact/…`).
 3. Chaque page : `<title>` unique (moins de 60 caractères), `<meta name="description">` unique (moins de 160), un seul `<h1>`, `<html lang="fr">`, `<link rel="canonical">`, balises Open Graph.
 4. Images : `alt` descriptif, `width` et `height`, `loading="lazy"` sous la ligne de flottaison.
 5. Références clients, noms, photos, chiffres : seulement ce que Maxime ou Antonin ont validé.

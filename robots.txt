@@ -1,4 +1,5 @@
 User-agent: *
-Disallow: /contact.php
+Disallow: /admin.html
+Disallow: /lab/
 
 Sitemap: https://www.sense.contact/sitemap.xml
