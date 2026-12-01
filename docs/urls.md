@@ -37,3 +37,12 @@ Générées par `scripts/build-projets.mjs` depuis `assets/data/projects.json` (
 - https://www.sense.contact/projets/ecla2024/
 - https://www.sense.contact/projets/ecla-villejuif/
 - https://www.sense.contact/projets/editionsleduc/ (noindex)
+- https://www.sense.contact/case.html (fiches projet, ouvertes avec un paramètre)
+
+Pages services (ajoutées le 2026-12-01, à reporter dans sitemap.xml) :
+
+- https://www.sense.contact/agence-social-media-paris/
+- https://www.sense.contact/agence-tiktok-paris/
+- https://www.sense.contact/agence-influence-ugc/
+- https://www.sense.contact/agence-social-ads/
+- https://www.sense.contact/studio-production-contenu/
