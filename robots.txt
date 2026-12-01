@@ -1,5 +1,54 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+Disallow: /lab/
+Disallow: /design-system.html
 
 Sitemap: https://www.sense.contact/sitemap.xml
