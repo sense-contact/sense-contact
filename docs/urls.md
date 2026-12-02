@@ -53,3 +53,12 @@ Pages food (ajoutées le 2026-12-02, présentes dans sitemap.xml) :
 - https://www.sense.contact/agence-influence-food/
 - https://www.sense.contact/agence-social-media-restaurant/
 - https://www.sense.contact/contact.html?secteur=food (même page contact, contexte « food » pré-rempli ; canonical inchangée)
+
+Rubrique Ressources (ajoutée le 2026-12-02, présente dans sitemap.xml) :
+
+- https://www.sense.contact/ressources/ (index des guides)
+- https://www.sense.contact/ressources/strategie-tiktok-marque-food/
+- https://www.sense.contact/ressources/influence-food-createurs-culinaires/
+- https://www.sense.contact/ressources/social-media-restaurant-frequentation/
+- https://www.sense.contact/ressources/lancer-produit-alimentaire-reseaux-sociaux/
+- https://www.sense.contact/ressources/formats-food-tiktok-instagram/
