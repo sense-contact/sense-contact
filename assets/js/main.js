@@ -106,7 +106,7 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
     // contexte secteur depuis l'URL (ex. contact.html?secteur=food, liens des pages food) : liste fermée
     var SECTEURS = { food: { label: 'Food', msg: 'Votre marque ou enseigne food, vos lancements, vos objectifs…' } };
     var secMatch = /[?&]secteur=([a-z]+)/.exec(location.search);
-    var secteur = secMatch && SECTEURS[secMatch[1]] ? secMatch[1] : '';
+    var secteur = secMatch && Object.prototype.hasOwnProperty.call(SECTEURS, secMatch[1]) ? secMatch[1] : '';
     var secField = document.querySelector('[data-secteur-field]');
     var secHook = document.querySelector('[data-secteur-' + (secteur || 'none') + ']');
     if (secteur) {
