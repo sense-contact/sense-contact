@@ -117,6 +117,9 @@
       <form class="cform" data-contact-form action="https://formspree.io/f/xldenaqv" method="post">
         <div class="hp" aria-hidden="true"><label for="cf-web">Site web</label><input id="cf-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" name="audience" value="marques" data-audience-field>
+        <!-- Secteur : rempli par main.js quand l'URL contient ?secteur=food (liens des pages food) ; envoyé à Formspree -->
+        <input type="hidden" name="secteur" value="" data-secteur-field>
+        <p data-secteur-food hidden style="margin:0 0 22px;padding:14px 16px;border:1px solid #E8B84B;border-radius:6px;color:#E8B84B;font-size:14px;line-height:1.5;">AUDIT SOCIAL MEDIA FOOD · Marque alimentaire, restaurant ou boisson : on regarde vos comptes avec un œil food (ce qui donne faim, ce qui manque, ce qu'on testerait en premier).</p>
         <label for="cf-name">NOM</label>
         <input id="cf-name" type="text" name="name" placeholder="Votre nom" required>
         <label for="cf-sec" data-sec-label>MARQUE / ENTREPRISE</label>
@@ -180,6 +183,6 @@
   <div class="footer__bottom"><span>©<span data-year>2025</span> SËNSE · TOUS DROITS RÉSERVÉS</span><span>ON PRODUIT. ON TESTE. ON AMPLIFIE CE QUI MARCHE.</span></div>
 </footer>
 
-<script src="assets/js/main.js?v=17" defer></script>
+<script src="assets/js/main.js?v=18" defer></script>
 </body>
 </html>
