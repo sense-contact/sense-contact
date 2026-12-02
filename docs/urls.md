@@ -54,6 +54,14 @@ Pages food (ajoutées le 2026-12-02, présentes dans sitemap.xml) :
 - https://www.sense.contact/agence-social-media-restaurant/
 - https://www.sense.contact/contact.html?secteur=food (même page contact, contexte « food » pré-rempli ; canonical inchangée)
 
+Pages food, lot 2 (ajoutées le 2026-12-02, à reporter dans sitemap.xml ; détail dans `docs/new-urls-food2.txt`) :
+
+- https://www.sense.contact/agence-tiktok-food/
+- https://www.sense.contact/agence-ugc-food/
+- https://www.sense.contact/agence-marketing-agroalimentaire/
+- https://www.sense.contact/agence-communication-food-boissons/
+- https://www.sense.contact/agence-food-paris/
+
 Rubrique Ressources (ajoutée le 2026-12-02, présente dans sitemap.xml) :
 
 - https://www.sense.contact/ressources/ (index des guides)

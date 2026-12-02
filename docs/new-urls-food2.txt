@@ -1,0 +1,23 @@
+# Pages food, lot 2 (ajoutées le 2026-12-02) : URL, title, description
+# sitemap.xml et llms.txt non modifiés ici : à reporter par l'agent chargé du maillage.
+
+https://www.sense.contact/agence-tiktok-food/
+  title : Agence TikTok food · Sense (SËNSE)
+  description : Agence TikTok food pour marques alimentaires, enseignes et boissons : séries, recettes, créateurs Hiving Food et Spark Ads, tournés au studio de Clichy.
+
+https://www.sense.contact/agence-ugc-food/
+  title : Agence UGC food · Sense (SËNSE)
+  description : Agence UGC food : vidéos tournées par les créateurs Hiving Food et nos partenaires, pour vos comptes et vos Spark Ads. Studio à Clichy, scripts validés.
+
+https://www.sense.contact/agence-marketing-agroalimentaire/
+  title : Agence marketing agroalimentaire · Sense (SËNSE)
+  description : Agence marketing agroalimentaire pour le social media : lancements produit, temps forts en GMS, saisonnalité, créateurs Hiving Food et social ads.
+
+https://www.sense.contact/agence-communication-food-boissons/
+  title : Agence de communication food et boissons · Sense (SËNSE)
+  description : Agence de communication food et boissons : cafés, softs, marques alimentaires. Social media, créateurs, ads ; alcools dans le cadre de la loi Évin.
+
+https://www.sense.contact/agence-food-paris/
+  title : Agence food Paris · Sense (SËNSE)
+  description : Agence food à Paris : social media, contenus et créateurs pour marques alimentaires, restaurants et boissons. Studio de 190 m² à Clichy, aux portes de Paris.
+
