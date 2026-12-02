@@ -70,3 +70,18 @@ Rubrique Ressources (ajoutée le 2026-12-02, présente dans sitemap.xml) :
 - https://www.sense.contact/ressources/social-media-restaurant-frequentation/
 - https://www.sense.contact/ressources/lancer-produit-alimentaire-reseaux-sociaux/
 - https://www.sense.contact/ressources/formats-food-tiktok-instagram/
+- https://www.sense.contact/ressources/budget-agence-social-media-food/ (ajoutée le 2026-12-02)
+- https://www.sense.contact/ressources/agence-freelance-plateforme-food/ (ajoutée le 2026-12-02)
+
+Conversion (ajoutées le 2026-12-02, présentes dans sitemap.xml) :
+
+- https://www.sense.contact/budget-formats/ (budget et formats d'accompagnement, sans nouveau tarif)
+- https://www.sense.contact/diagnostic-social-media-food/ (auto-diagnostic gratuit, envoi Formspree avec source=diagnostic)
+
+Pages food de la branche parallèle (déjà listées dans sitemap.xml et le pied de page ; elles existent après fusion) :
+
+- https://www.sense.contact/agence-food-paris/
+- https://www.sense.contact/agence-tiktok-food/
+- https://www.sense.contact/agence-ugc-food/
+- https://www.sense.contact/agence-marketing-agroalimentaire/
+- https://www.sense.contact/agence-communication-food-boissons/

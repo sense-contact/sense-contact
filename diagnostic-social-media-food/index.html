@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic social media food gratuit · Sense (SËNSE)</title>
+<meta name="description" content="Auto-diagnostic social media food gratuit : 10 questions, 3 minutes, un score et des recommandations pour votre marque, restaurant ou boisson.">
+<link rel="canonical" href="https://www.sense.contact/diagnostic-social-media-food/">
+<meta property="og:title" content="Diagnostic social media food gratuit · Sense (SËNSE)">
+<meta property="og:description" content="Auto-diagnostic social media food gratuit : 10 questions, 3 minutes, un score et des recommandations pour votre marque, restaurant ou boisson.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sense (SËNSE)">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.sense.contact/diagnostic-social-media-food/">
+<meta property="og:image" content="https://www.sense.contact/assets/img/og-sense.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SËNSE, agence social media à Paris">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/styles.css?v=24">
+<style>
+/* Ressources : mise en page des articles (styles locaux, styles.css inchangé) */
+.phead--res h1{font-size:clamp(34px,5.4vw,72px);line-height:1;letter-spacing:-0.04em;max-width:1040px;}
+.phead--res p{max-width:760px;}
+.res-meta{margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted-3);text-transform:uppercase;}
+.art{display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;}
+.art__toc{position:sticky;top:calc(var(--navh) + 28px);align-self:start;}
+.art__toc .k,.brief .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--blue-light);margin-bottom:14px;}
+.art__toc ol{list-style:none;counter-reset:toc;}
+.art__toc li{counter-increment:toc;border-top:1px solid var(--line-2);}
+.art__toc a{display:block;padding:10px 0;font-size:14px;line-height:1.35;color:var(--muted-2);}
+.art__toc a::before{content:counter(toc,decimal-leading-zero) " · ";color:var(--muted-3);font-family:var(--mono);font-size:11px;}
+.art__toc a:hover{color:#fff;}
+.art__body{max-width:740px;}
+.brief{border:1px solid var(--blue-light);padding:26px 28px;margin-bottom:48px;}
+.brief ul{margin:0;padding-left:20px;}
+.brief li{margin-bottom:8px;}
+.art__body h2{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:56px 0 18px;scroll-margin-top:calc(var(--navh) + 24px);}
+.art__body h3{font-size:19px;font-weight:700;margin:30px 0 10px;}
+.art__body p,.art__body li{font-size:17px;line-height:1.7;color:var(--muted-2);}
+.art__body p{margin-bottom:18px;}
+.art__body ul,.art__body ol{padding-left:22px;margin:0 0 22px;}
+.art__body li{margin-bottom:8px;}
+.art__body strong{color:#fff;font-weight:600;}
+.art__body a,.res-notes a{color:var(--blue-light);text-decoration:underline;text-underline-offset:3px;}
+.art__body a:hover,.res-notes a:hover{color:#fff;}
+.art__body sup a{text-decoration:none;font-size:12px;}
+.art__table{overflow-x:auto;margin:8px 0 26px;}
+.art__table table{border-collapse:collapse;width:100%;min-width:520px;}
+.art__table th,.art__table td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line-2);font-size:15px;line-height:1.5;color:var(--muted-2);}
+.art__table th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;border-bottom-color:var(--muted-3);}
+.res-notes{margin-top:48px;padding-top:22px;border-top:1px solid var(--line-2);}
+.res-notes p,.res-notes li{font-size:14px;line-height:1.6;color:var(--muted);}
+.res-notes ol{padding-left:20px;}
+.res-list{display:grid;gap:0;}
+.res-item{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;padding:34px 0;border-top:1px solid var(--line-2);}
+.res-item .d{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted-3);padding-top:6px;}
+.res-item h2{font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-bottom:12px;}
+.res-item h2 a:hover{color:var(--blue-light);}
+.res-item p{font-size:16px;line-height:1.6;color:var(--muted-2);max-width:760px;margin-bottom:14px;}
+@media(max-width:900px){.art{grid-template-columns:1fr;gap:28px;}.art__toc{position:static;}.res-item{grid-template-columns:1fr;gap:8px;}}
+
+/* Auto-diagnostic : styles locaux (styles.css inchangé) */
+.dg{max-width:860px;}
+.dg__q{border-top:1px solid var(--line-2);padding:26px 0 4px;}
+.dg__q .cchoice{margin:0 0 22px;}
+.dg__q legend{font-family:var(--sans,inherit);font-size:19px;font-weight:700;color:#fff;letter-spacing:0;line-height:1.35;padding-bottom:14px;}
+.dg__q legend .n{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--blue-light);margin-bottom:8px;font-weight:400;}
+.dg .cchip{white-space:normal;text-align:left;}
+.dg__bar{position:sticky;bottom:0;z-index:5;background:rgba(0,0,0,.92);border-top:1px solid var(--line-2);padding:16px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.dg__bar .p{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted-2);}
+.dg__msg{color:#ff8a8a;font-size:15px;margin-top:10px;}
+.dg__res{border:1px solid var(--blue-light);padding:34px 32px;margin-top:20px;}
+.dg__score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+.dg__score .num{font-size:clamp(56px,9vw,104px);font-weight:800;letter-spacing:-0.04em;line-height:1;}
+.dg__score .lvl{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--blue-light);text-transform:uppercase;}
+.dg__meter{height:8px;background:var(--line-2);margin:18px 0 26px;}
+.dg__meter span{display:block;height:100%;background:var(--blue);width:0;transition:width .6s ease;}
+.dg__res h3{font-size:22px;font-weight:800;margin:28px 0 12px;}
+.dg__res p{color:var(--muted-2);line-height:1.6;}
+.dg__recos{list-style:none;padding:0;margin:0;counter-reset:rc;}
+.dg__recos li{counter-increment:rc;border-top:1px solid var(--line-2);padding:16px 0 14px 46px;position:relative;color:var(--muted-2);line-height:1.6;font-size:16px;}
+.dg__recos li::before{content:counter(rc,decimal-leading-zero);position:absolute;left:0;top:17px;font-family:var(--mono);font-size:12px;color:var(--blue-light);}
+.dg__recos strong{color:#fff;display:block;margin-bottom:4px;}
+.dg__recos a{color:var(--blue-light);text-decoration:underline;text-underline-offset:3px;}
+.dg__lead{margin-top:40px;border-top:1px solid var(--line-2);padding-top:30px;}
+.dg__lead .row{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;}
+.dg__rgpd{font-size:13px;line-height:1.55;color:var(--muted);margin:4px 0 22px;}
+.dg__rgpd a{color:var(--blue-light);}
+@media(max-width:700px){.dg__lead .row{grid-template-columns:1fr;}.dg__res{padding:26px 20px;}}
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.sense.contact/diagnostic-social-media-food/#webpage",
+  "name": "Auto-diagnostic social media food",
+  "description": "Auto-diagnostic social media food gratuit : 10 questions, 3 minutes, un score et des recommandations pour votre marque, restaurant ou boisson.",
+  "url": "https://www.sense.contact/diagnostic-social-media-food/",
+  "inLanguage": "fr-FR",
+  "isPartOf": {
+   "@id": "https://www.sense.contact/#website"
+  },
+  "publisher": {
+   "@id": "https://www.sense.contact/#org"
+  },
+  "about": "Social media food",
+  "dateModified": "2026-12-02"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Accueil",
+    "item": "https://www.sense.contact/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Diagnostic social media food",
+    "item": "https://www.sense.contact/diagnostic-social-media-food/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="/" class="nav__brand">SËNSE</a>
+  <div class="navlinks">
+    <a href="/expertise.html">EXPERTISE</a>
+    <a href="/projects.html">PROJETS</a>
+    <a href="/about.html">À PROPOS</a>
+    <a href="/ressources/">RESSOURCES</a>
+  </div>
+  <a href="/contact.html" class="nav__cta">CONTACT →</a>
+  <button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <div class="mobile-menu__top">
+    <a href="/" class="nav__brand">SËNSE</a>
+    <button class="mobile-menu__close" aria-label="Fermer le menu">✕</button>
+  </div>
+  <nav class="mobile-menu__links">
+    <a href="/expertise.html"><span class="num">01</span>Expertise</a>
+    <a href="/projects.html"><span class="num">02</span>Projets</a>
+    <a href="/about.html"><span class="num">03</span>À propos</a>
+    <a href="/ressources/"><span class="num">04</span>Ressources</a>
+    <a href="/contact.html"><span class="num">05</span>Contact</a>
+  </nav>
+  <div class="mobile-menu__foot"><a href="mailto:hello@sense.contact">hello@sense.contact</a><span>STUDIO CONCEPT · CLICHY</span></div>
+</div>
+
+<main>
+<header class="phead">
+  <div class="phead__ghost" aria-hidden="true"><div class="track mqR mqR--ghost"><span>DIAGNOSTIC · FOOD ·&nbsp;</span><span>DIAGNOSTIC · FOOD ·&nbsp;</span></div></div>
+  <div class="inner">
+    <span class="eyebrow"><a href="/agence-social-media-food/">SOCIAL MEDIA FOOD</a> // OUTIL GRATUIT</span>
+    <h1>DIAGNOSTIC SOCIAL<br>MEDIA FOOD.</h1>
+    <p>Marque alimentaire, restaurant ou boisson : 10 questions simples, 3 minutes, et vous obtenez un score sur 100 avec les recommandations qui comptent le plus pour vous. Le calcul se fait dans votre navigateur : rien n'est envoyé tant que vous ne demandez pas le diagnostic détaillé.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <form id="dg-form" class="cform dg" novalidate>
+      <div class="dg__q" data-q="0"><fieldset class="cchoice"><legend><span class="n">QUESTION 01 / 10</span>À quelle fréquence publiez-vous sur vos réseaux ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-rythme" value="0" required><span>Moins d'une fois par semaine</span></label><label class="cchip"><input type="radio" name="dg-rythme" value="1" required><span>1 à 2 fois par semaine</span></label><label class="cchip"><input type="radio" name="dg-rythme" value="2" required><span>3 fois par semaine ou plus</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="1"><fieldset class="cchoice"><legend><span class="n">QUESTION 02 / 10</span>Avez-vous des formats récurrents, reconnaissables dès la première image ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-formats" value="0" required><span>Non, chaque publication est différente</span></label><label class="cchip"><input type="radio" name="dg-formats" value="1" required><span>Quelques-uns, pas tenus dans la durée</span></label><label class="cchip"><input type="radio" name="dg-formats" value="2" required><span>Oui, 3 ou 4 formats tenus chaque mois</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="2"><fieldset class="cchoice"><legend><span class="n">QUESTION 03 / 10</span>Quelle part de vos contenus est en vidéo verticale tournée pour les réseaux ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-video" value="0" required><span>Peu ou pas : surtout des photos ou des visuels repris d'ailleurs</span></label><label class="cchip"><input type="radio" name="dg-video" value="1" required><span>Environ la moitié</span></label><label class="cchip"><input type="radio" name="dg-video" value="2" required><span>La grande majorité</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="3"><fieldset class="cchoice"><legend><span class="n">QUESTION 04 / 10</span>Vos vidéos ouvrent-elles sur le produit, la texture ou le résultat ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-seconde" value="0" required><span>Rarement : on commence par le logo ou le contexte</span></label><label class="cchip"><input type="radio" name="dg-seconde" value="1" required><span>Parfois</span></label><label class="cchip"><input type="radio" name="dg-seconde" value="2" required><span>Presque toujours</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="4"><fieldset class="cchoice"><legend><span class="n">QUESTION 05 / 10</span>Où en êtes-vous sur TikTok ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-tiktok" value="0" required><span>Pas de compte</span></label><label class="cchip"><input type="radio" name="dg-tiktok" value="1" required><span>Un compte peu actif</span></label><label class="cchip"><input type="radio" name="dg-tiktok" value="2" required><span>Un compte actif, avec un rythme régulier</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="5"><fieldset class="cchoice"><legend><span class="n">QUESTION 06 / 10</span>Travaillez-vous avec des créateurs food ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-createurs" value="0" required><span>Jamais</span></label><label class="cchip"><input type="radio" name="dg-createurs" value="1" required><span>Ponctuellement, sans suivi</span></label><label class="cchip"><input type="radio" name="dg-createurs" value="2" required><span>Régulièrement, avec un brief et des droits d'usage prévus</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="6"><fieldset class="cchoice"><legend><span class="n">QUESTION 07 / 10</span>Comment utilisez-vous la publicité sur les réseaux sociaux ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-ads" value="0" required><span>Pas de publicité</span></label><label class="cchip"><input type="radio" name="dg-ads" value="1" required><span>On booste des publications au cas par cas</span></label><label class="cchip"><input type="radio" name="dg-ads" value="2" required><span>On pousse les vidéos qui marchent déjà (Spark Ads, dark posts)</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="7"><fieldset class="cchoice"><legend><span class="n">QUESTION 08 / 10</span>Que regardez-vous pour juger un contenu ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-mesure" value="0" required><span>Surtout les vues et les likes</span></label><label class="cchip"><input type="radio" name="dg-mesure" value="1" required><span>Quelques indicateurs, sans décision derrière</span></label><label class="cchip"><input type="radio" name="dg-mesure" value="2" required><span>Rétention, enregistrements, commentaires produit, avec un point chaque mois</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="8"><fieldset class="cchoice"><legend><span class="n">QUESTION 09 / 10</span>Vos contenus sont-ils prêts avant vos lancements et temps forts ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-calendrier" value="0" required><span>Non, on publie au fil de l'eau</span></label><label class="cchip"><input type="radio" name="dg-calendrier" value="1" required><span>Parfois, souvent à la dernière minute</span></label><label class="cchip"><input type="radio" name="dg-calendrier" value="2" required><span>Oui, avec un calendrier calé sur les sorties</span></label></div></fieldset></div>
+      <div class="dg__q" data-q="9"><fieldset class="cchoice"><legend><span class="n">QUESTION 10 / 10</span>Répondez-vous aux commentaires et aux messages ?</legend><div class="cchips"><label class="cchip"><input type="radio" name="dg-communaute" value="0" required><span>Rarement</span></label><label class="cchip"><input type="radio" name="dg-communaute" value="1" required><span>Parfois</span></label><label class="cchip"><input type="radio" name="dg-communaute" value="2" required><span>Systématiquement, et on s'en sert pour trouver des idées</span></label></div></fieldset></div>
+      <div class="dg__bar"><button type="submit">Voir mon score →</button><span class="p" id="dg-prog">0 / 10 RÉPONSES</span></div>
+      <p class="dg__msg" id="dg-msg" role="alert" hidden></p>
+    </form>
+
+    <div class="dg dg__res" id="dg-res" hidden aria-live="polite">
+      <div class="dg__score"><span class="num"><span id="dg-num">0</span><span style="font-size:.4em;color:var(--muted);"> / 100</span></span><span class="lvl" id="dg-lvl"></span></div>
+      <div class="dg__meter" aria-hidden="true"><span id="dg-meter"></span></div>
+      <p id="dg-lvl-d"></p>
+      <h3>Nos recommandations</h3>
+      <ol class="dg__recos" id="dg-recos"></ol>
+
+      <div class="dg__lead">
+        <h3 style="margin-top:0;">Recevoir le diagnostic détaillé</h3>
+        <p style="margin-bottom:24px;">Laissez votre e-mail et le nom de votre marque : un membre de l'équipe Sense (SËNSE) regarde vos réponses et vous envoie un diagnostic détaillé, avec ce que nous testerions en premier.</p>
+        <form id="dg-lead" class="cform" action="https://formspree.io/f/xldenaqv" method="post">
+          <div class="hp" aria-hidden="true"><label for="dg-web">Site web</label><input id="dg-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="secteur" value="food">
+          <input type="hidden" name="source" value="diagnostic">
+          <div class="row">
+            <div style="display:flex;flex-direction:column;"><label for="dg-email">E-MAIL</label><input id="dg-email" type="email" name="email" placeholder="vous@marque.com" autocomplete="email" required></div>
+            <div style="display:flex;flex-direction:column;"><label for="dg-marque">MARQUE / ENSEIGNE</label><input id="dg-marque" type="text" name="marque" placeholder="Nom de votre marque" autocomplete="organization" required></div>
+          </div>
+          <p class="dg__rgpd">Vos réponses, votre e-mail et le nom de votre marque servent uniquement à vous envoyer ce diagnostic et à vous recontacter à son sujet. Ils sont transmis à Sense (SËNSE) via Formspree, notre service d'envoi de formulaires, et ne sont ni revendus ni utilisés à d'autres fins. Pour y accéder, les corriger ou les faire supprimer : <a href="mailto:hello@sense.contact">hello@sense.contact</a>.</p>
+          <button type="submit">Recevoir mon diagnostic →</button>
+          <p class="form-err" id="dg-err" hidden>L'envoi n'a pas abouti : votre messagerie s'ouvre avec le diagnostic pré-rempli. Sinon, écrivez-nous à <a href="mailto:hello@sense.contact">hello@sense.contact</a>.</p>
+        </form>
+        <div class="form-ok" id="dg-ok" hidden><div class="big">Merci, c'est envoyé.</div><p>Votre diagnostic est bien arrivé chez SËNSE. On revient vers vous très vite avec la version détaillée.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bordered">
+  <div class="wrap">
+    <div class="shead reveal"><h2 style="font-size:clamp(28px,3.6vw,46px);">ET SI ON EN PARLAIT ?</h2><span class="mono blue" style="font-size:12px;letter-spacing:.14em;">AUDIT FOOD · 30 MIN · OFFERT</span></div>
+    <p class="hv-intro reveal">Le score donne une direction. Pour aller plus loin, on regarde vos comptes avec vous pendant 30 minutes, gratuitement : ce qui donne faim, ce qui manque, ce qu'on testerait en premier.</p>
+    <div class="reveal"><a href="/contact.html?secteur=food" class="mergecta__btn"><span class="d"></span>Demander mon audit food<span class="ar">→</span></a><a href="/contact.html?secteur=food" class="mergecta__btn" data-booking style="background:transparent;border:1px solid var(--blue-light);margin:12px 0 0 12px;"><span class="d"></span>Réserver 30 min<span class="ar">→</span></a></div>
+    <div class="chips reveal" style="margin-top:56px;" aria-label="Pages liées"><span><a href="/agence-social-media-food/">Agence social media food</a></span><span><a href="/budget-formats/">Budget et formats</a></span><span><a href="/ressources/">Ressources social media food</a></span><span><a href="/ressources/strategie-tiktok-marque-food/">Stratégie TikTok food</a></span></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a href="/contact.html" class="footer__cta"><div class="track mqL mqL--foot"><span>BORN TO BE SEEN ·&nbsp;</span><span class="blue">BORN TO BE SEEN ·&nbsp;</span><span>BORN TO BE SEEN ·&nbsp;</span></div></a>
+  <div class="footer__grid">
+    <div class="footer__brand"><div class="nm">SËNSE</div><p>Agence social media à Paris. Culture × performance, sous un même toit.</p></div>
+    <div class="footer__col"><div class="h">PAGES</div><a href="/expertise.html">Expertise</a><br><a href="/projects.html">Projets</a><br><a href="/about.html">À propos</a><br><a href="/ressources/">Ressources</a></div>
+    <div class="footer__col"><div class="h">EXPERTISES</div><a href="/agence-social-media-paris/">Agence social media Paris</a><br><a href="/agence-tiktok-paris/">Agence TikTok Paris</a><br><a href="/agence-influence-ugc/">Influence &amp; UGC</a><br><a href="/agence-social-ads/">Social ads</a><br><a href="/studio-production-contenu/">Studio de production</a></div>
+    <div class="footer__col"><div class="h">EXPERTISES · FOOD</div><a href="/agence-social-media-food/">Social media food</a><br><a href="/agence-food-paris/">Agence food Paris</a><br><a href="/agence-tiktok-food/">TikTok food</a><br><a href="/agence-influence-food/">Influence food</a><br><a href="/agence-ugc-food/">UGC food</a><br><a href="/agence-social-media-restaurant/">Restaurants</a><br><a href="/agence-marketing-agroalimentaire/">Marketing agroalimentaire</a><br><a href="/agence-communication-food-boissons/">Food &amp; boissons</a><br><a href="/budget-formats/">Budget et formats</a><br><a href="/diagnostic-social-media-food/">Diagnostic gratuit</a></div>
+    <div class="footer__col"><div class="h">CONTACT</div><a href="mailto:hello@sense.contact" class="w">hello@sense.contact</a><br>Studio Concept · 92110 Clichy<div class="footer__socials"><a href="https://www.instagram.com/wesense/" target="_blank" rel="noopener" class="soc soc--ig" aria-label="Instagram · @wesense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.31.975.975 1.247 2.242 1.31 3.608.058 1.266.069 1.646.069 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.31 3.608-.975.975-2.242 1.247-3.608 1.31-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.31-.975-.975-1.247-2.242-1.31-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.31-3.608.975-.975 2.242-1.247 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zm0 1.802c-3.15 0-3.522.012-4.767.069-.96.044-1.482.204-1.83.339-.46.179-.788.393-1.132.737-.344.344-.558.672-.737 1.132-.135.348-.295.87-.339 1.83-.057 1.245-.069 1.617-.069 4.767s.012 3.522.069 4.767c.044.96.204 1.482.339 1.83.179.46.393.788.737 1.132.344.344.672.558 1.132.737.348.135.87.295 1.83.339 1.245.057 1.617.069 4.767.069s3.522-.012 4.767-.069c.96-.044 1.482-.204 1.83-.339.46-.179.788-.393 1.132-.737.344-.344.558-.672.737-1.132.135-.348.295-.87.339-1.83.057-1.245.069-1.617.069-4.767s-.012-3.522-.069-4.767c-.044-.96-.204-1.482-.339-1.83-.179-.46-.393-.788-.737-1.132-.344-.344-.672-.558-1.132-.737-.348-.135-.87-.295-1.83-.339-1.245-.057-1.617-.069-4.767-.069zm0 3.064A5.135 5.135 0 1017.135 12 5.135 5.135 0 0012 7.029zm0 8.468A3.333 3.333 0 1115.333 12 3.333 3.333 0 0112 15.497zm5.338-9.87a1.2 1.2 0 101.2 1.2 1.2 1.2 0 00-1.2-1.2z"/></svg>Instagram</a><a href="https://www.linkedin.com/company/s%C3%ABnse/" target="_blank" rel="noopener" class="soc soc--li" aria-label="LinkedIn · SËNSE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div></div>
+    <div class="footer__actions"><a href="/contact.html" class="btn-pill">Démarrer un projet →</a></div>
+  </div>
+  <div class="footer__bottom"><span>©<span data-year>2026</span> SËNSE · TOUS DROITS RÉSERVÉS</span><span>ON PRODUIT. ON TESTE. ON AMPLIFIE CE QUI MARCHE.</span></div>
+</footer>
+
+<script src="/assets/js/main.js?v=18" defer></script>
+<script src="/assets/booking.js" defer></script>
+<script>
+/* Auto-diagnostic social media food : calcul dans le navigateur, sans dépendance ni script tiers.
+   Rien n'est envoyé tant que la personne ne remplit pas le formulaire « recevoir le diagnostic détaillé ». */
+var SENSE_DIAG = (function () {
+  var G = {
+    strategie: '/ressources/strategie-tiktok-marque-food/',
+    formats: '/ressources/formats-food-tiktok-instagram/',
+    influence: '/ressources/influence-food-createurs-culinaires/',
+    lancement: '/ressources/lancer-produit-alimentaire-reseaux-sociaux/',
+    ads: '/agence-social-ads/'
+  };
+  // chaque question : 3 réponses notées 0, 1, 2 ; reco affichée si la note est inférieure à 2 ; prio : plus petit = plus important
+  var QUESTIONS = [
+    { id: 'rythme', prio: 4, q: 'À quelle fréquence publiez-vous sur vos réseaux ?',
+      a: ['Moins d\'une fois par semaine', '1 à 2 fois par semaine', '3 fois par semaine ou plus'],
+      reco: { t: 'Tenir un rythme régulier', d: 'La régularité compte plus que le volume. Choisissez un rythme tenable chaque semaine et tournez par lots pour garder quelques vidéos d\'avance.', l: G.strategie + '#rythme', lt: 'Tenir un rythme sans s\'épuiser' } },
+    { id: 'formats', prio: 1, q: 'Avez-vous des formats récurrents, reconnaissables dès la première image ?',
+      a: ['Non, chaque publication est différente', 'Quelques-uns, pas tenus dans la durée', 'Oui, 3 ou 4 formats tenus chaque mois'],
+      reco: { t: 'Installer 3 ou 4 formats récurrents', d: 'Recette signature, test, duel, série incarnée : un format qui revient se reconnaît dès la première seconde et se produit plus vite à chaque épisode.', l: G.formats, lt: 'Les formats food qui marchent' } },
+    { id: 'video', prio: 3, q: 'Quelle part de vos contenus est en vidéo verticale tournée pour les réseaux ?',
+      a: ['Peu ou pas : surtout des photos ou des visuels repris d\'ailleurs', 'Environ la moitié', 'La grande majorité'],
+      reco: { t: 'Passer à la vidéo verticale native', d: 'Sur TikTok et Instagram, la découverte passe par la vidéo. Filmez en vertical dès le tournage, mains et produit au centre, plutôt que de recadrer des visuels publicitaires.', l: G.formats, lt: 'Formats food TikTok et Instagram' } },
+    { id: 'seconde', prio: 5, q: 'Vos vidéos ouvrent-elles sur le produit, la texture ou le résultat ?',
+      a: ['Rarement : on commence par le logo ou le contexte', 'Parfois', 'Presque toujours'],
+      reco: { t: 'Gagner la première seconde', d: 'Ouvrez sur le fromage qui file, la croûte qui craque, le café qui se verse. Le son et la promesse écrite à l\'écran font le reste.', l: G.strategie + '#premiere-seconde', lt: 'Gagner la première seconde' } },
+    { id: 'tiktok', prio: 6, q: 'Où en êtes-vous sur TikTok ?',
+      a: ['Pas de compte', 'Un compte peu actif', 'Un compte actif, avec un rythme régulier'],
+      reco: { t: 'Donner un rôle clair à TikTok', d: 'Carnet de recettes, série incarnée ou coulisses : un compte TikTok n\'est suivi que s\'il promet quelque chose de clair. Choisissez son rôle avant de penser aux tendances.', l: G.strategie, lt: 'Stratégie TikTok pour une marque food' } },
+    { id: 'createurs', prio: 7, q: 'Travaillez-vous avec des créateurs food ?',
+      a: ['Jamais', 'Ponctuellement, sans suivi', 'Régulièrement, avec un brief et des droits d\'usage prévus'],
+      reco: { t: 'Faire jouer les créateurs culinaires', d: 'Ils apportent une audience qui leur fait confiance. Choisissez-les sur la qualité de leurs recettes et de leur communauté, et prévoyez dès le brief les droits d\'usage en publicité.', l: G.influence, lt: 'Choisir et briefer des créateurs food' } },
+    { id: 'ads', prio: 2, q: 'Comment utilisez-vous la publicité sur les réseaux sociaux ?',
+      a: ['Pas de publicité', 'On booste des publications au cas par cas', 'On pousse les vidéos qui marchent déjà (Spark Ads, dark posts)'],
+      reco: { t: 'Mettre le budget derrière ce qui marche déjà', d: 'Publiez en organique, observez, puis poussez en publicité les vidéos que le public regarde jusqu\'au bout. Vous évitez de payer pour une vidéo que personne ne regarde.', l: G.ads, lt: 'Notre approche des social ads' } },
+    { id: 'mesure', prio: 3, q: 'Que regardez-vous pour juger un contenu ?',
+      a: ['Surtout les vues et les likes', 'Quelques indicateurs, sans décision derrière', 'Rétention, enregistrements, commentaires produit, avec un point chaque mois'],
+      reco: { t: 'Mesurer ce qui compte', d: 'Suivez la rétention, les enregistrements et les commentaires qui parlent du produit, puis décidez chaque mois quels formats garder, arrêter ou amplifier.', l: G.strategie + '#mesurer', lt: 'Les indicateurs qui comptent' } },
+    { id: 'calendrier', prio: 5, q: 'Vos contenus sont-ils prêts avant vos lancements et temps forts ?',
+      a: ['Non, on publie au fil de l\'eau', 'Parfois, souvent à la dernière minute', 'Oui, avec un calendrier calé sur les sorties'],
+      reco: { t: 'Caler le calendrier sur vos lancements', d: 'Nouveautés, éditions limitées, saisons, fêtes : chaque temps fort doit avoir ses contenus, ses créateurs et son budget prêts avant la date, pas après.', l: G.lancement, lt: 'Lancer un produit alimentaire en 6 étapes' } },
+    { id: 'communaute', prio: 8, q: 'Répondez-vous aux commentaires et aux messages ?',
+      a: ['Rarement', 'Parfois', 'Systématiquement, et on s\'en sert pour trouver des idées'],
+      reco: { t: 'Faire vivre les commentaires', d: 'Les questions du public (« où l\'acheter ? », « la recette ? ») sont des idées de contenus toutes prêtes. Répondre vite entretient aussi la portée des vidéos.', l: G.formats, lt: 'Idées de formats food' } }
+  ];
+  var BONUS = [
+    { t: 'Décliner vos formats gagnants en séries', d: 'Vos bases sont solides : transformez les formats qui marchent en séries régulières et réservez une part du budget publicitaire à leurs meilleurs épisodes.', l: G.formats, lt: 'Formats food' },
+    { t: 'Élargir votre casting de créateurs', d: 'Testez de nouveaux profils (chefs, testeurs, créateurs du quotidien) et gardez ceux dont les vidéos font vendre, pas seulement celles qui font des vues.', l: G.influence, lt: 'Influence food' },
+    { t: 'Tester une piste nouvelle chaque trimestre', d: 'Un nouveau format, une nouvelle plateforme ou une nouvelle cible : un test cadré par trimestre évite que la ligne éditoriale s\'use.', l: G.strategie, lt: 'Stratégie TikTok food' }
+  ];
+  function level(score) {
+    if (score >= 70) return { k: 'solide', t: 'Solide : place à l\'accélération', d: 'Vos fondations sont en place. L\'enjeu est maintenant de pousser plus fort ce qui marche et de garder un temps d\'avance.' };
+    if (score >= 40) return { k: 'intermediaire', t: 'De bonnes bases, à structurer', d: 'Plusieurs bons réflexes sont là. En les organisant en formats, en calendrier et en mesure, vous en tirerez beaucoup plus.' };
+    return { k: 'debut', t: 'Les fondations à poser', d: 'Il reste de belles marges de progression. Quelques décisions simples peuvent changer la donne en quelques semaines.' };
+  }
+  // answers : tableau de 10 notes (0, 1 ou 2). Renvoie null si une réponse manque.
+  function compute(answers) {
+    if (!answers || answers.length !== QUESTIONS.length) return null;
+    var total = 0;
+    for (var i = 0; i < answers.length; i++) {
+      var v = answers[i];
+      if (v !== 0 && v !== 1 && v !== 2) return null;
+      total += v;
+    }
+    var score = Math.round(total / (QUESTIONS.length * 2) * 100);
+    var weak = QUESTIONS.map(function (q, i) { return { q: q, v: answers[i], i: i }; })
+      .filter(function (x) { return x.v < 2; })
+      .sort(function (a, b) { return (a.v - b.v) || (a.q.prio - b.q.prio) || (a.i - b.i); });
+    var recos = weak.slice(0, 5).map(function (x) { return x.q.reco; });
+    for (var j = 0; recos.length < 3 && j < BONUS.length; j++) recos.push(BONUS[j]);
+    return { score: score, total: total, level: level(score), recos: recos };
+  }
+  return { QUESTIONS: QUESTIONS, compute: compute };
+})();
+
+if (typeof document !== 'undefined') (function () {
+  var D = SENSE_DIAG;
+  var form = document.getElementById('dg-form');
+  var res = document.getElementById('dg-res');
+  var msg = document.getElementById('dg-msg');
+  var prog = document.getElementById('dg-prog');
+  if (!form || !res) return;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var read = function () {
+    return D.QUESTIONS.map(function (q) {
+      var el = form.querySelector('input[name="dg-' + q.id + '"]:checked');
+      return el ? Number(el.value) : null;
+    });
+  };
+  var updateProg = function () {
+    var n = read().filter(function (v) { return v !== null; }).length;
+    if (prog) prog.textContent = n + ' / ' + D.QUESTIONS.length + ' RÉPONSES';
+  };
+  form.addEventListener('change', updateProg);
+  var last = null;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var answers = read();
+    var r = D.compute(answers);
+    if (!r) {
+      var miss = answers.indexOf(null);
+      msg.hidden = false;
+      msg.textContent = 'Il manque ' + answers.filter(function (v) { return v === null; }).length + ' réponse(s). Question ' + (miss + 1) + ' à compléter.';
+      var f = form.querySelector('[data-q="' + miss + '"]');
+      if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    msg.hidden = true;
+    last = { answers: answers, r: r };
+    document.getElementById('dg-num').textContent = r.score;
+    document.getElementById('dg-lvl').textContent = r.level.t;
+    document.getElementById('dg-lvl-d').textContent = r.level.d;
+    document.getElementById('dg-recos').innerHTML = r.recos.map(function (x) {
+      return '<li><strong>' + esc(x.t) + '</strong>' + esc(x.d) + ' <a href="' + esc(x.l) + '">' + esc(x.lt) + ' →</a></li>';
+    }).join('');
+    res.hidden = false;
+    var bar = document.getElementById('dg-meter');
+    bar.style.width = '0';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = r.score + '%'; }); });
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // « Recevoir le diagnostic détaillé » : Formspree (même formulaire que contact.html), repli sur un e-mail pré-rempli
+  var lead = document.getElementById('dg-lead');
+  var ok = document.getElementById('dg-ok');
+  var err = document.getElementById('dg-err');
+  if (!lead) return;
+  lead.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!lead.checkValidity()) { lead.reportValidity(); return; }
+    if (!last) return;
+    var fd = new FormData(lead);
+    if ((fd.get('website') || '') !== '') return; // pot de miel
+    var get = function (k) { return String(fd.get(k) || '').trim(); };
+    var lines = ['Source : auto-diagnostic social media food', 'Marque : ' + get('marque'), 'E-mail : ' + get('email'),
+      'Score : ' + last.r.score + ' / 100 (' + last.r.level.t + ')', '', 'Réponses :'];
+    D.QUESTIONS.forEach(function (q, i) { lines.push('- ' + q.q + ' ' + q.a[last.answers[i]]); });
+    lines.push('', 'Recommandations affichées :');
+    last.r.recos.forEach(function (x) { lines.push('- ' + x.t); });
+    var subject = 'Diagnostic social media food · ' + get('marque') + ' · ' + last.r.score + '/100';
+    var mailto = 'mailto:hello@sense.contact?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    var btn = lead.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    fetch(lead.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _subject: subject, email: get('email'), marque: get('marque'), secteur: 'food', source: 'diagnostic', score: last.r.score, message: lines.join('\n') })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('envoi');
+      if (err) err.hidden = true;
+      lead.hidden = true;
+      ok.hidden = false;
+    }).catch(function () {
+      location.href = mailto;
+      if (err) err.hidden = false;
+    }).then(function () { if (btn) btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
