@@ -118,6 +118,7 @@ const NAV = `<nav class="nav">
     <a href="/expertise.html">EXPERTISE</a>
     <a href="/projects.html" class="is-active">PROJETS</a>
     <a href="/about.html">À PROPOS</a>
+    <a href="/ressources/">RESSOURCES</a>
   </div>
   <a href="/contact.html" class="nav__cta">CONTACT →</a>
   <button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
@@ -131,7 +132,8 @@ const NAV = `<nav class="nav">
     <a href="/expertise.html"><span class="num">01</span>Expertise</a>
     <a href="/projects.html"><span class="num">02</span>Projets</a>
     <a href="/about.html"><span class="num">03</span>À propos</a>
-    <a href="/contact.html"><span class="num">04</span>Contact</a>
+    <a href="/ressources/"><span class="num">04</span>Ressources</a>
+    <a href="/contact.html"><span class="num">05</span>Contact</a>
   </nav>
   <div class="mobile-menu__foot"><a href="mailto:hello@sense.contact">hello@sense.contact</a><span>STUDIO CONCEPT · CLICHY</span></div>
 </div>`;
@@ -143,7 +145,7 @@ const FOOTER = `<footer class="footer">
   <a href="/contact.html" class="footer__cta"><div class="track mqL mqL--foot"><span>BORN TO BE SEEN ·&nbsp;</span><span class="blue">BORN TO BE SEEN ·&nbsp;</span><span>BORN TO BE SEEN ·&nbsp;</span></div></a>
   <div class="footer__grid">
     <div class="footer__brand"><div class="nm">SËNSE</div><p>Agence social media à Paris. Culture × performance, sous un même toit.</p></div>
-    <div class="footer__col"><div class="h">PAGES</div><a href="/expertise.html">Expertise</a><br><a href="/projects.html">Projets</a><br><a href="/about.html">À propos</a></div>
+    <div class="footer__col"><div class="h">PAGES</div><a href="/expertise.html">Expertise</a><br><a href="/projects.html">Projets</a><br><a href="/about.html">À propos</a><br><a href="/ressources/">Ressources</a></div>
     <div class="footer__col"><div class="h">CONTACT</div><a href="mailto:hello@sense.contact" class="w">hello@sense.contact</a><br>Studio Concept · 92110 Clichy<div class="footer__socials"><a href="https://www.instagram.com/wesense/" target="_blank" rel="noopener" class="soc soc--ig" aria-label="Instagram · @wesense">${IG}Instagram</a><a href="https://www.linkedin.com/company/s%C3%ABnse/" target="_blank" rel="noopener" class="soc soc--li" aria-label="LinkedIn · SËNSE">${LI}LinkedIn</a></div></div>
     <div class="footer__actions"><a href="/contact.html" class="btn-pill">Démarrer un projet →</a><a href="/projects.html" class="ds-link">TOUS LES PROJETS →</a></div>
   </div>
