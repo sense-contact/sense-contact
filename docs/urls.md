@@ -46,3 +46,10 @@ Pages services (ajoutées le 2026-12-01, à reporter dans sitemap.xml) :
 - https://www.sense.contact/agence-influence-ugc/
 - https://www.sense.contact/agence-social-ads/
 - https://www.sense.contact/studio-production-contenu/
+
+Pages food (ajoutées le 2026-12-02, présentes dans sitemap.xml) :
+
+- https://www.sense.contact/agence-social-media-food/ (page pilier)
+- https://www.sense.contact/agence-influence-food/
+- https://www.sense.contact/agence-social-media-restaurant/
+- https://www.sense.contact/contact.html?secteur=food (même page contact, contexte « food » pré-rempli ; canonical inchangée)

@@ -103,6 +103,18 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
     var secInput = document.querySelector('[data-sec-input]');
     var msgInput = document.querySelector('[data-msg-input]');
     var audField = document.querySelector('[data-audience-field]');
+    // contexte secteur depuis l'URL (ex. contact.html?secteur=food, liens des pages food) : liste fermée
+    var SECTEURS = { food: { label: 'Food', msg: 'Votre marque ou enseigne food, vos lancements, vos objectifs…' } };
+    var secMatch = /[?&]secteur=([a-z]+)/.exec(location.search);
+    var secteur = secMatch && Object.prototype.hasOwnProperty.call(SECTEURS, secMatch[1]) ? secMatch[1] : '';
+    var secField = document.querySelector('[data-secteur-field]');
+    var secHook = document.querySelector('[data-secteur-' + (secteur || 'none') + ']');
+    if (secteur) {
+      if (secField) secField.value = SECTEURS[secteur].label;
+      if (secHook) secHook.hidden = false;
+      COPY.marques.msg = SECTEURS[secteur].msg;
+      if (msgInput) msgInput.setAttribute('placeholder', COPY.marques.msg);
+    }
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         var key = tab.getAttribute('data-tab');
@@ -114,6 +126,7 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
         if (audField) audField.value = key;
         // qualification (besoin, budget, comptes) : seulement pour les marques
         document.querySelectorAll('[data-brand-only]').forEach(function (el) { el.hidden = key !== 'marques'; });
+        if (secHook) secHook.hidden = key !== 'marques';
       });
     });
   }
@@ -136,8 +149,9 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
       var get = function (k) { return String(fd.get(k) || '').trim(); };
       var createur = get('audience') === 'createurs';
       var besoins = fd.getAll('besoin[]').join(', ');
+      var sect = createur ? '' : get('secteur');
       var lines = [
-        'Type : ' + (createur ? 'Créateur' : 'Marque'),
+        'Type : ' + (createur ? 'Créateur' : 'Marque') + (sect ? ' · Secteur ' + sect : ''),
         'Nom : ' + get('name'),
         (createur ? 'Compte : ' : 'Marque : ') + (get('organisation') || '-'),
         'E-mail : ' + get('email')
@@ -148,7 +162,7 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
         lines.push('Comptes : ' + (get('comptes') || '-'));
       }
       lines.push('', 'Message :', get('message') || '-');
-      var subject = 'Demande site · ' + (createur ? 'Créateur' : 'Marque') + ' · ' + get('name') + (get('organisation') ? ' (' + get('organisation') + ')' : '');
+      var subject = 'Demande site · ' + (createur ? 'Créateur' : 'Marque') + (sect ? ' ' + sect : '') + ' · ' + get('name') + (get('organisation') ? ' (' + get('organisation') + ')' : '');
       var mailto = 'mailto:hello@sense.contact?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       var done = function () {
         if (err) err.hidden = true;
@@ -159,7 +173,7 @@ if (window.SENSE_LOWP) window.SENSE_ENGAGE();
       fetch(form.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ _subject: subject, email: get('email'), message: lines.join('\n') })
+        body: JSON.stringify({ _subject: subject, email: get('email'), secteur: sect || '-', message: lines.join('\n') })
       }).then(function (r) {
         if (!r.ok) throw new Error('envoi');
         done();

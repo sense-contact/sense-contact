@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.sense.contact';
 const CSS_V = '24';   // garder aligné sur ?v= de styles.css dans les autres pages
-const JS_V = '17';    // garder aligné sur ?v= de main.js dans les autres pages
+const JS_V = '18';    // garder aligné sur ?v= de main.js dans les autres pages
 const OG_FALLBACK = { src: 'assets/img/og-sense.jpg', w: 1200, h: 630 };
 
 const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/projects.json'), 'utf8'));
